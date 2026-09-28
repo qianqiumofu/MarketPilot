@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 from ...data import PRODUCTS
-from ...schemas import RecommendationItem, RecommendationRequest
+from ...schemas import RecommendationItem, RecommendationRequest, VisionRecommendationRequest
 
 router = APIRouter(tags=["C - recommendation"])
 
@@ -16,3 +16,10 @@ def recommend(payload: RecommendationRequest) -> list[RecommendationItem]:
 @router.post("/recommendations", response_model=list[RecommendationItem])
 def create_recommendations(payload: RecommendationRequest):
     return recommend(payload)
+
+@router.post("/recommendations/by-vision", response_model=list[RecommendationItem])
+def recommend_from_vision(payload: VisionRecommendationRequest):
+    """C consumes B's structured result. This endpoint never receives or reprocesses images."""
+    if payload.vision.category_id == "unknown":
+        return []
+    return recommend(RecommendationRequest(category_id=payload.vision.category_id, max_price=payload.max_price, limit=payload.limit))

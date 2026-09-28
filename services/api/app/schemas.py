@@ -102,6 +102,11 @@ class AgentChatResponse(BaseModel):
     parsed_filters: dict[str, str | float | None]
 
 
+class VisionRecommendationRequest(BaseModel):
+    vision: VisionResult
+    max_price: float | None = Field(default=None, ge=0)
+    limit: int = Field(default=5, ge=1, le=20)
+
 class RouteRequest(BaseModel):
     start_zone_id: str = "entrance"
     target_zone_ids: list[str]

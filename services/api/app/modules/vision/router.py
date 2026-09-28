@@ -1,20 +1,20 @@
-from fastapi import APIRouter, File, UploadFile
-from ...config import get_settings
+from fastapi import APIRouter, File, HTTPException, UploadFile
+from ...providers.ai.vision_provider import VisionProvider, get_vision_provider
 from ...schemas import VisionResult
 
 router = APIRouter(tags=["B - vision"])
+ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
+MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
 @router.post("/vision/recognize", response_model=VisionResult)
 async def recognize_product(image: UploadFile = File(...)):
-    settings = get_settings()
-    filename = (image.filename or "").lower()
-    await image.read()
-    rules = [
-        (("fish", "鱼"), ("鲈鱼", "fish", 0.92)),
-        (("apple", "苹果"), ("苹果", "fruit", 0.95)),
-        (("lettuce", "生菜"), ("生菜", "leafy_vegetable", 0.91)),
-    ]
-    for keywords, result in rules:
-        if any(keyword in filename for keyword in keywords):
-            return VisionResult(product_name=result[0], category_id=result[1], confidence=result[2], provider="mock" if settings.mock_ai else "external")
-    return VisionResult(product_name="待确认商品", category_id="unknown", confidence=0.45, alternatives=["leafy_vegetable", "fruit"], provider="mock")
+    """Shared by both clients. B owns raw image handling and neutral recognition output."""
+    if image.content_type not in ALLOWED_IMAGE_TYPES:
+        raise HTTPException(status_code=415, detail="Only JPEG, PNG and WebP images are supported")
+    content = await image.read()
+    if not content:
+        raise HTTPException(status_code=422, detail="Image is empty")
+    if len(content) > MAX_IMAGE_BYTES:
+        raise HTTPException(status_code=413, detail="Image exceeds 8 MB")
+    provider: VisionProvider = get_vision_provider()
+    return await provider.recognize(content=content, filename=image.filename or "image")

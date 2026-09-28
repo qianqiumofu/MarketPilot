@@ -31,6 +31,32 @@ MarketPilot 是一个面向超市工作人员和顾客的双端智能导购系�
 
 更细的任务、禁止越界项和完成标准见 [四人任务清单](docs/TEAM_TASKS.md)。接口改动前必须阅读 [API 契约](docs/API_CONTRACTS.md)。
 
+### B/C/D 图片链路的强制边界
+
+项目只调用一套多模态 AI，不训练模型，但“共用模型”不代表“共用业务职责”。每张图片只能识别一次：
+
+```text
+超市端图片：B识别 → B分区 → A定价/入库
+客户端图片：D上传 → B识别 → C匹配在售商品 → D导航
+```
+
+| 阶段 | 所有者 | 输入 | 输出 | 明确禁止 |
+| --- | --- | --- | --- | --- |
+| AI HTTP 传输 | A 保持接口稳定，B/C 共用 | Prompt、工具或图片载荷 | 原始厂商响应 | 放入具体业务规则 |
+| 视觉识别 | B | 原始图片 | `VisionResult` | 返回价格、库存、推荐或路线 |
+| 图片找货 | C | `VisionResult` | 在售商品和推荐理由 | 再次上传或识别原图 |
+| 客户端交互 | D | 图片文件及业务结果 | 页面和导航 | 在前端保存密钥、编写模型 Prompt |
+
+共享代码位置：
+
+```text
+services/api/app/providers/ai/
+├─ client.py           # 公共鉴权、HTTP、超时和错误转换
+├─ vision_provider.py  # B：图片 → VisionResult
+└─ llm_provider.py     # C：对话 → 工具调用决策
+```
+
+`VisionResult` 是 B 和 C 的交接合同。字段变化必须同时修改 Pydantic Schema、TypeScript 契约、B 的提供方测试和 C 的消费方测试。详细规则见 [四人任务清单](docs/TEAM_TASKS.md)。
 ### A：平台、数据与价格
 
 A 维护公共后端基础，重点是把当前 `data.py` 的内存数据替换成 SQLite，同时保持接口不变。建议价应是可解释规则，模型只生成说明，不直接决定价格。A 还负责合并 `develop`、部署和最终集成。
@@ -43,7 +69,7 @@ A 维护公共后端基础，重点是把当前 `data.py` 的内存数据替换�
 
 ### B：视觉、分区与超市端
 
-B 把 Mock 图片识别替换成多模态 API，并完善低置信度人工确认。视觉接口只识别商品，分区接口只做类别到货架映射，不能合成一个难以测试的接口。超市端页面由 B 独立维护。
+B 负责超市端和客户端唯一的视觉入口：原始图片只能进入 B 的 `/api/vision/recognize`。B 输出中立的 `VisionResult`，并维护多模态 Provider、视觉 Prompt、图片校验、低置信度人工确认和超市端页面；不得输出推荐或路线。
 
 个人验证：
 
@@ -55,7 +81,7 @@ npm run dev:supermarket
 
 ### C：Agent、推荐与语音
 
-C 将关键词规则逐步升级为 LLM Function Calling，同时保留规则降级。Agent 只能调用商品、库存、位置等工具，不能直接访问数据库。新增语音模块时，要保证文字对话仍可独立测试。
+C 从文字或 B 的 `VisionResult` 开始工作，不接收原始图片。C 维护 `/api/recommendations/by-vision`、Agent、Function Calling、推荐和语音；不得重复视觉调用或直接访问数据库。
 
 个人验证：
 
@@ -86,6 +112,7 @@ MarketPilot/
 │  └─ contracts/                # 公共 TypeScript 请求/响应类型
 ├─ services/api/
 │  ├─ app/
+│  │  ├─ providers/ai/         # 共用传输；B视觉/C对话 Provider
 │  │  ├─ modules/catalog/       # A
 │  │  ├─ modules/pricing/       # A
 │  │  ├─ modules/vision/        # B
@@ -130,6 +157,16 @@ npm run dev:customer
 
 ## 6. 测试
 
+每个人提交 PR 前先运行自己的独立验收：
+
+```powershell
+.\scripts\test-role.ps1 -Role A
+.\scripts\test-role.ps1 -Role B
+.\scripts\test-role.ps1 -Role C
+.\scripts\test-role.ps1 -Role D
+```
+
+只运行自己的角色；看到 `ROLE X PASSED - safe to open a PR.` 才能提交。修改公共契约的人还必须运行全量检查。
 运行全部检查：
 
 ```powershell

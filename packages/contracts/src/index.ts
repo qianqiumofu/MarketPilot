@@ -30,6 +30,11 @@ export type PriceSuggestion = {
   explanation: string;
 };
 
+export type VisionRecommendationRequest = {
+  vision: VisionResult;
+  max_price?: number | null;
+  limit?: number;
+};
 export type RecommendationItem = { product: Product; reason: string };
 
 export type AgentChatResponse = {
