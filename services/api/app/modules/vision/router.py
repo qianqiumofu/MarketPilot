@@ -17,4 +17,9 @@ async def recognize_product(image: UploadFile = File(...)):
     if len(content) > MAX_IMAGE_BYTES:
         raise HTTPException(status_code=413, detail="Image exceeds 8 MB")
     provider: VisionProvider = get_vision_provider()
-    return await provider.recognize(content=content, filename=image.filename or "image")
+    try:
+        return await provider.recognize(content=content, filename=image.filename or "image")
+    except Exception as error:
+        if isinstance(error, HTTPException):
+            raise
+        raise HTTPException(status_code=503, detail='图片识别服务暂不可用，请手动确认商品或切回演示模式') from error

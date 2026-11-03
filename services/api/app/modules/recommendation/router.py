@@ -22,4 +22,7 @@ def recommend_from_vision(payload: VisionRecommendationRequest):
     """C consumes B's structured result. This endpoint never receives or reprocesses images."""
     if payload.vision.category_id == "unknown":
         return []
-    return recommend(RecommendationRequest(category_id=payload.vision.category_id, max_price=payload.max_price, limit=payload.limit))
+    items = recommend(RecommendationRequest(category_id=payload.vision.category_id, max_price=payload.max_price, limit=20))
+    if payload.vision.confidence >= .7:
+        items.sort(key=lambda item: payload.vision.product_name not in item.product.name)
+    return items[:payload.limit]

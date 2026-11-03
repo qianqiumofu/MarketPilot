@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from ...data import ZONES
 from ...schemas import RouteRequest, RouteResponse, Zone
+from .service import route
 
 router = APIRouter(tags=["D - navigation"])
 
@@ -16,13 +17,12 @@ def create_route(payload: RouteRequest):
     missing = [zone_id for zone_id in payload.target_zone_ids if zone_id not in by_id]
     if missing:
         raise HTTPException(status_code=404, detail=f"Unknown zones: {missing}")
-    current = by_id[payload.start_zone_id]
-    remaining = [by_id[z] for z in dict.fromkeys(payload.target_zone_ids)]
-    stops = [current.id]
-    while remaining:
-        nearest = min(remaining, key=lambda z: abs(z.map_x-current.map_x) + abs(z.map_y-current.map_y))
-        stops.append(nearest.id)
-        remaining.remove(nearest)
-        current = nearest
+    if not payload.target_zone_ids:
+        return RouteResponse(stops=[payload.start_zone_id], description=by_id[payload.start_zone_id].name)
+    try:
+        planned = route(payload.start_zone_id, payload.target_zone_ids)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error))
+    stops = [payload.start_zone_id, *planned['zones']]
     names = [by_id[z].name for z in stops]
     return RouteResponse(stops=stops, description=" → ".join(names))

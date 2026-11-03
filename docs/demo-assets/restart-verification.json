@@ -1,0 +1,293 @@
+{
+  "/health": {
+    "status": "ok",
+    "environment": "development",
+    "mock_ai": true
+  },
+  "/api/products/p-3e353e5c": {
+    "id": "p-3e353e5c",
+    "name": "汇报演示苹果",
+    "category_id": "fruit",
+    "image_url": null,
+    "current_price": 7.5,
+    "unit": "元/斤",
+    "stock": 0,
+    "zone_id": "fruit-zone",
+    "shelf_id": "shelf-f01"
+  },
+  "/api/products/p-3e353e5c/price-history": [
+    {
+      "product_id": "p-3e353e5c",
+      "price": 6.83,
+      "source": "history",
+      "recorded_at": "2026-11-01T01:17:20.977676Z"
+    },
+    {
+      "product_id": "p-3e353e5c",
+      "price": 7.5,
+      "source": "history",
+      "recorded_at": "2026-11-01T01:17:31.538619Z"
+    }
+  ],
+  "/api/shopper/config": {
+    "aiConfigured": false,
+    "visionMode": "mock",
+    "demo": true,
+    "zones": [
+      {
+        "id": "vegetable-zone",
+        "name": "蔬菜区",
+        "label": "新鲜叶菜 · 时令蔬菜",
+        "icon": "🥬",
+        "color": "#dcefdc",
+        "x": 278,
+        "y": 42,
+        "width": 166,
+        "height": 106,
+        "node": "vegetable-zone"
+      },
+      {
+        "id": "aquatic-zone",
+        "name": "水产区",
+        "label": "鲜活鱼类 · 冷鲜海鲜",
+        "icon": "🐟",
+        "color": "#dcecf3",
+        "x": 500,
+        "y": 42,
+        "width": 166,
+        "height": 106,
+        "node": "aquatic-zone"
+      },
+      {
+        "id": "fruit-zone",
+        "name": "水果区",
+        "label": "当季鲜果 · 每日补货",
+        "icon": "🍊",
+        "color": "#fbebd0",
+        "x": 54,
+        "y": 42,
+        "width": 166,
+        "height": 106,
+        "node": "fruit-zone"
+      },
+      {
+        "id": "meat-zone",
+        "name": "肉禽区",
+        "label": "冷鲜肉 · 禽蛋",
+        "icon": "🥩",
+        "color": "#f6e1de",
+        "x": 54,
+        "y": 236,
+        "width": 166,
+        "height": 100,
+        "node": "meat-zone"
+      },
+      {
+        "id": "dairy-zone",
+        "name": "乳品区",
+        "label": "牛奶 · 酸奶",
+        "icon": "🥛",
+        "color": "#e8e3f5",
+        "x": 278,
+        "y": 236,
+        "width": 166,
+        "height": 100,
+        "node": "dairy-zone"
+      },
+      {
+        "id": "bakery-zone",
+        "name": "烘焙区",
+        "label": "面包 · 新鲜出炉",
+        "icon": "🥐",
+        "color": "#f4e6cd",
+        "x": 500,
+        "y": 236,
+        "width": 166,
+        "height": 100,
+        "node": "bakery-zone"
+      }
+    ],
+    "nodes": {
+      "entrance": {
+        "x": 360,
+        "y": 405,
+        "name": "门店入口"
+      },
+      "bottomMiddle": {
+        "x": 360,
+        "y": 365
+      },
+      "bottomLeft": {
+        "x": 246,
+        "y": 365
+      },
+      "bottomRight": {
+        "x": 474,
+        "y": 365
+      },
+      "leftJunction": {
+        "x": 246,
+        "y": 192
+      },
+      "middleJunction": {
+        "x": 360,
+        "y": 192
+      },
+      "rightJunction": {
+        "x": 474,
+        "y": 192
+      },
+      "west": {
+        "x": 136,
+        "y": 192
+      },
+      "east": {
+        "x": 584,
+        "y": 192
+      },
+      "fruit-zone": {
+        "x": 136,
+        "y": 164,
+        "name": "水果区"
+      },
+      "vegetable-zone": {
+        "x": 360,
+        "y": 164,
+        "name": "蔬菜区"
+      },
+      "aquatic-zone": {
+        "x": 584,
+        "y": 164,
+        "name": "水产区"
+      },
+      "meat-zone": {
+        "x": 136,
+        "y": 220,
+        "name": "肉禽区"
+      },
+      "dairy-zone": {
+        "x": 360,
+        "y": 352,
+        "name": "乳品区"
+      },
+      "bakery-zone": {
+        "x": 584,
+        "y": 220,
+        "name": "烘焙区"
+      },
+      "checkout": {
+        "x": 584,
+        "y": 365,
+        "name": "收银台"
+      }
+    },
+    "edges": [
+      [
+        "entrance",
+        "bottomMiddle"
+      ],
+      [
+        "bottomMiddle",
+        "bottomLeft"
+      ],
+      [
+        "bottomMiddle",
+        "bottomRight"
+      ],
+      [
+        "bottomLeft",
+        "leftJunction"
+      ],
+      [
+        "bottomRight",
+        "rightJunction"
+      ],
+      [
+        "leftJunction",
+        "middleJunction"
+      ],
+      [
+        "middleJunction",
+        "rightJunction"
+      ],
+      [
+        "leftJunction",
+        "west"
+      ],
+      [
+        "rightJunction",
+        "east"
+      ],
+      [
+        "west",
+        "fruit-zone"
+      ],
+      [
+        "west",
+        "meat-zone"
+      ],
+      [
+        "middleJunction",
+        "vegetable-zone"
+      ],
+      [
+        "east",
+        "aquatic-zone"
+      ],
+      [
+        "east",
+        "bakery-zone"
+      ],
+      [
+        "bottomMiddle",
+        "dairy-zone"
+      ],
+      [
+        "bottomRight",
+        "checkout"
+      ]
+    ],
+    "locations": [
+      {
+        "id": "entrance",
+        "name": "门店入口"
+      },
+      {
+        "id": "fruit-zone",
+        "name": "水果区"
+      },
+      {
+        "id": "vegetable-zone",
+        "name": "蔬菜区"
+      },
+      {
+        "id": "aquatic-zone",
+        "name": "水产区"
+      },
+      {
+        "id": "meat-zone",
+        "name": "肉禽区"
+      },
+      {
+        "id": "dairy-zone",
+        "name": "乳品区"
+      },
+      {
+        "id": "bakery-zone",
+        "name": "烘焙区"
+      },
+      {
+        "id": "checkout",
+        "name": "收银台"
+      }
+    ]
+  },
+  "/": {
+    "status": 200,
+    "content_type": "text/html; charset=utf-8"
+  },
+  "/admin/": {
+    "status": 200,
+    "content_type": "text/html; charset=utf-8"
+  }
+}

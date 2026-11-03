@@ -1,0 +1,436 @@
+{
+  "budget_clarification": {
+    "status": 200,
+    "body": {
+      "reply": "你说的是购买总预算，还是商品单价？可以告诉我“每斤 10 元以内”，或补充每种商品的购买数量。当前支持按单价筛选。",
+      "filters": {},
+      "keepResults": true,
+      "mode": "local"
+    }
+  },
+  "budget_answer": {
+    "status": 200,
+    "body": {
+      "reply": "为你找到 19 款商品，单价不超过 20 元/斤。点击商品的“带我去”，就能查看到对应商品区的路线。",
+      "products": [
+        {
+          "id": "spinach",
+          "name": "菠菜",
+          "category": "绿叶蔬菜",
+          "price": 4.5,
+          "unit": "斤",
+          "stock": 36,
+          "zoneId": "vegetables",
+          "icon": "🥬",
+          "description": "嫩叶清甜，适合清炒或煮汤",
+          "aliases": [
+            "波菜"
+          ],
+          "zoneName": "蔬菜区"
+        },
+        {
+          "id": "bok-choy",
+          "name": "小白菜",
+          "category": "绿叶蔬菜",
+          "price": 3.2,
+          "unit": "斤",
+          "stock": 42,
+          "zoneId": "vegetables",
+          "icon": "🥬",
+          "description": "口感清脆，家常快手菜",
+          "aliases": [
+            "青菜",
+            "上海青"
+          ],
+          "zoneName": "蔬菜区"
+        },
+        {
+          "id": "lettuce",
+          "name": "生菜",
+          "category": "绿叶蔬菜",
+          "price": 5.8,
+          "unit": "斤",
+          "stock": 25,
+          "zoneId": "vegetables",
+          "icon": "🥬",
+          "description": "爽脆鲜嫩，适合凉拌和涮锅",
+          "aliases": [
+            "球生菜"
+          ],
+          "zoneName": "蔬菜区"
+        },
+        {
+          "id": "romaine",
+          "name": "油麦菜",
+          "category": "绿叶蔬菜",
+          "price": 4.8,
+          "unit": "斤",
+          "stock": 28,
+          "zoneId": "vegetables",
+          "icon": "🌿",
+          "description": "蒜蓉清炒，清香鲜嫩",
+          "aliases": [],
+          "zoneName": "蔬菜区"
+        },
+        {
+          "id": "choy-sum",
+          "name": "菜心",
+          "category": "绿叶蔬菜",
+          "price": 6.5,
+          "unit": "斤",
+          "stock": 20,
+          "zoneId": "vegetables",
+          "icon": "🌱",
+          "description": "白灼或清炒都合适",
+          "aliases": [
+            "广东菜心"
+          ],
+          "zoneName": "蔬菜区"
+        },
+        {
+          "id": "kale",
+          "name": "芥蓝",
+          "category": "绿叶蔬菜",
+          "price": 7.8,
+          "unit": "斤",
+          "stock": 18,
+          "zoneId": "vegetables",
+          "icon": "🌿",
+          "description": "茎叶爽脆，适合白灼",
+          "aliases": [
+            "甘蓝"
+          ],
+          "zoneName": "蔬菜区"
+        },
+        {
+          "id": "tomato",
+          "name": "番茄",
+          "category": "蔬菜",
+          "price": 5.2,
+          "unit": "斤",
+          "stock": 32,
+          "zoneId": "vegetables",
+          "icon": "🍅",
+          "description": "酸甜多汁，煮汤炒蛋好搭档",
+          "aliases": [
+            "西红柿"
+          ],
+          "zoneName": "蔬菜区"
+        },
+        {
+          "id": "cucumber",
+          "name": "黄瓜",
+          "category": "蔬菜",
+          "price": 3.8,
+          "unit": "斤",
+          "stock": 30,
+          "zoneId": "vegetables",
+          "icon": "🥒",
+          "description": "清爽脆嫩，适合凉拌",
+          "aliases": [],
+          "zoneName": "蔬菜区"
+        },
+        {
+          "id": "carp",
+          "name": "鲫鱼",
+          "category": "鱼类",
+          "price": 12.8,
+          "unit": "斤",
+          "stock": 15,
+          "zoneId": "seafood",
+          "icon": "🐟",
+          "description": "肉质细嫩，适合炖汤",
+          "aliases": [],
+          "zoneName": "水产区"
+        },
+        {
+          "id": "grass-carp",
+          "name": "草鱼",
+          "category": "鱼类",
+          "price": 9.8,
+          "unit": "斤",
+          "stock": 12,
+          "zoneId": "seafood",
+          "icon": "🐟",
+          "description": "适合水煮鱼、酸菜鱼",
+          "aliases": [
+            "鲩鱼"
+          ],
+          "zoneName": "水产区"
+        },
+        {
+          "id": "tilapia",
+          "name": "罗非鱼",
+          "category": "鱼类",
+          "price": 10.5,
+          "unit": "斤",
+          "stock": 14,
+          "zoneId": "seafood",
+          "icon": "🐠",
+          "description": "香煎、红烧都美味",
+          "aliases": [],
+          "zoneName": "水产区"
+        },
+        {
+          "id": "ribbonfish",
+          "name": "带鱼",
+          "category": "鱼类",
+          "price": 18.8,
+          "unit": "斤",
+          "stock": 16,
+          "zoneId": "seafood",
+          "icon": "🐟",
+          "description": "适合香煎和红烧",
+          "aliases": [
+            "刀鱼"
+          ],
+          "zoneName": "水产区"
+        },
+        {
+          "id": "apple",
+          "name": "红富士苹果",
+          "category": "水果",
+          "price": 6.8,
+          "unit": "斤",
+          "stock": 48,
+          "zoneId": "fruits",
+          "icon": "🍎",
+          "description": "脆甜多汁，当季好味",
+          "aliases": [
+            "苹果"
+          ],
+          "zoneName": "水果区"
+        },
+        {
+          "id": "orange",
+          "name": "鲜橙",
+          "category": "水果",
+          "price": 5.8,
+          "unit": "斤",
+          "stock": 35,
+          "zoneId": "fruits",
+          "icon": "🍊",
+          "description": "酸甜清香，果肉饱满",
+          "aliases": [
+            "橙子",
+            "橙"
+          ],
+          "zoneName": "水果区"
+        },
+        {
+          "id": "banana",
+          "name": "香蕉",
+          "category": "水果",
+          "price": 3.9,
+          "unit": "斤",
+          "stock": 40,
+          "zoneId": "fruits",
+          "icon": "🍌",
+          "description": "软糯香甜，随手一份水果",
+          "aliases": [],
+          "zoneName": "水果区"
+        },
+        {
+          "id": "grape",
+          "name": "巨峰葡萄",
+          "category": "水果",
+          "price": 12.8,
+          "unit": "斤",
+          "stock": 22,
+          "zoneId": "fruits",
+          "icon": "🍇",
+          "description": "颗粒饱满，清甜多汁",
+          "aliases": [
+            "葡萄"
+          ],
+          "zoneName": "水果区"
+        },
+        {
+          "id": "pork",
+          "name": "猪里脊",
+          "category": "肉禽",
+          "price": 19.8,
+          "unit": "斤",
+          "stock": 20,
+          "zoneId": "meat",
+          "icon": "🥩",
+          "description": "鲜嫩少筋，适合炒肉丝",
+          "aliases": [
+            "猪肉",
+            "里脊肉"
+          ],
+          "zoneName": "肉禽区"
+        },
+        {
+          "id": "chicken",
+          "name": "鸡胸肉",
+          "category": "肉禽",
+          "price": 12.8,
+          "unit": "斤",
+          "stock": 24,
+          "zoneId": "meat",
+          "icon": "🍗",
+          "description": "适合香煎、沙拉和炒菜",
+          "aliases": [
+            "鸡肉"
+          ],
+          "zoneName": "肉禽区"
+        },
+        {
+          "id": "eggs",
+          "name": "鲜鸡蛋",
+          "category": "肉禽",
+          "price": 6.8,
+          "unit": "斤",
+          "stock": 60,
+          "zoneId": "meat",
+          "icon": "🥚",
+          "description": "早餐与家常菜的好搭档",
+          "aliases": [
+            "鸡蛋",
+            "蛋"
+          ],
+          "zoneName": "肉禽区"
+        }
+      ],
+      "total": 19,
+      "filters": {
+        "maxPrice": 20,
+        "unit": "斤"
+      },
+      "alternatives": [],
+      "mode": "local"
+    }
+  },
+  "missing_budget": {
+    "status": 200,
+    "body": {
+      "reply": "为你找到 6 款绿叶蔬菜。点击商品的“带我去”，就能查看到对应商品区的路线。",
+      "products": [
+        {
+          "id": "spinach",
+          "name": "菠菜",
+          "category": "绿叶蔬菜",
+          "price": 4.5,
+          "unit": "斤",
+          "stock": 36,
+          "zoneId": "vegetables",
+          "icon": "🥬",
+          "description": "嫩叶清甜，适合清炒或煮汤",
+          "aliases": [
+            "波菜"
+          ],
+          "zoneName": "蔬菜区"
+        },
+        {
+          "id": "bok-choy",
+          "name": "小白菜",
+          "category": "绿叶蔬菜",
+          "price": 3.2,
+          "unit": "斤",
+          "stock": 42,
+          "zoneId": "vegetables",
+          "icon": "🥬",
+          "description": "口感清脆，家常快手菜",
+          "aliases": [
+            "青菜",
+            "上海青"
+          ],
+          "zoneName": "蔬菜区"
+        },
+        {
+          "id": "lettuce",
+          "name": "生菜",
+          "category": "绿叶蔬菜",
+          "price": 5.8,
+          "unit": "斤",
+          "stock": 25,
+          "zoneId": "vegetables",
+          "icon": "🥬",
+          "description": "爽脆鲜嫩，适合凉拌和涮锅",
+          "aliases": [
+            "球生菜"
+          ],
+          "zoneName": "蔬菜区"
+        },
+        {
+          "id": "romaine",
+          "name": "油麦菜",
+          "category": "绿叶蔬菜",
+          "price": 4.8,
+          "unit": "斤",
+          "stock": 28,
+          "zoneId": "vegetables",
+          "icon": "🌿",
+          "description": "蒜蓉清炒，清香鲜嫩",
+          "aliases": [],
+          "zoneName": "蔬菜区"
+        },
+        {
+          "id": "choy-sum",
+          "name": "菜心",
+          "category": "绿叶蔬菜",
+          "price": 6.5,
+          "unit": "斤",
+          "stock": 20,
+          "zoneId": "vegetables",
+          "icon": "🌱",
+          "description": "白灼或清炒都合适",
+          "aliases": [
+            "广东菜心"
+          ],
+          "zoneName": "蔬菜区"
+        },
+        {
+          "id": "kale",
+          "name": "芥蓝",
+          "category": "绿叶蔬菜",
+          "price": 7.8,
+          "unit": "斤",
+          "stock": 18,
+          "zoneId": "vegetables",
+          "icon": "🌿",
+          "description": "茎叶爽脆，适合白灼",
+          "aliases": [
+            "甘蓝"
+          ],
+          "zoneName": "蔬菜区"
+        }
+      ],
+      "total": 6,
+      "filters": {
+        "category": "绿叶蔬菜"
+      },
+      "alternatives": [],
+      "mode": "local"
+    }
+  },
+  "empty_budget": {
+    "status": 200,
+    "body": {
+      "reply": "当前没有符合条件且有库存的商品。可以放宽价格范围，或换一个商品类别。",
+      "products": [],
+      "total": 0,
+      "filters": {
+        "category": "鱼类",
+        "maxPrice": 1,
+        "unit": "斤"
+      },
+      "alternatives": [],
+      "mode": "local"
+    }
+  },
+  "unconfigured_vision": {
+    "status": 503,
+    "body": {
+      "error": "当前未接入图片识别服务。请在图片预览下手动选择商品或区域，即可继续导航。",
+      "code": "AI_NOT_CONFIGURED"
+    }
+  },
+  "current_contract": {
+    "status": 404,
+    "body": {
+      "error": "接口不存在。"
+    }
+  }
+}

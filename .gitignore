@@ -21,3 +21,12 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+# Generated review databases and release bundles
+*.sqlite3
+artifacts/
+
+# Reference bundles and third-party submissions, not part of this project
+*.zip
+/docs/MarketPilot-main/
+/review/supermarket-submission/
+/docs/superpowers/

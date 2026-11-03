@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 class Product(BaseModel):
     id: str
-    name: str
+    name: str = Field(min_length=1, max_length=80)
     category_id: str
     image_url: str | None = None
     current_price: float = Field(ge=0)
@@ -16,13 +16,24 @@ class Product(BaseModel):
 
 
 class ProductCreate(BaseModel):
-    name: str
+    name: str = Field(min_length=1, max_length=80)
     category_id: str
     current_price: float = Field(ge=0)
     unit: str
     stock: int = Field(ge=0)
     zone_id: str
     shelf_id: str
+    image_url: str | None = None
+
+
+class ProductUpdate(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=80)
+    category_id: str | None = None
+    current_price: float | None = Field(default=None, ge=0)
+    unit: str | None = None
+    stock: int | None = Field(default=None, ge=0)
+    zone_id: str | None = None
+    shelf_id: str | None = None
     image_url: str | None = None
 
 
@@ -46,6 +57,12 @@ class PriceRecord(BaseModel):
     price: float
     source: Literal["history", "purchase", "market"]
     recorded_at: datetime
+
+
+class PriceRecordCreate(BaseModel):
+    product_id: str
+    price: float = Field(ge=0)
+    source: Literal["history", "purchase", "market"]
 
 
 class PriceSuggestionRequest(BaseModel):
@@ -91,7 +108,7 @@ class RecommendationItem(BaseModel):
 
 
 class AgentChatRequest(BaseModel):
-    message: str = Field(min_length=1)
+    message: str = Field(min_length=1, max_length=1500)
     conversation_id: str | None = None
 
 
@@ -100,6 +117,9 @@ class AgentChatResponse(BaseModel):
     items: list[RecommendationItem]
     suggested_route_stops: list[str]
     parsed_filters: dict[str, str | float | None]
+    needs_clarification: bool = False
+    fallback_hint: str | None = None
+    degraded: bool = False
 
 
 class VisionRecommendationRequest(BaseModel):

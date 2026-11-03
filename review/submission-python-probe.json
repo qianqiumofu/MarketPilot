@@ -1,0 +1,87 @@
+{
+  "chat": {
+    "status": 200,
+    "body": {
+      "intent": {
+        "categories": [
+          "绿叶蔬菜"
+        ],
+        "min_price": 3.0,
+        "max_price": 5.0,
+        "raw_query": "推荐3-5元的绿叶蔬菜"
+      },
+      "products": [
+        {
+          "id": "p001",
+          "name": "菠菜",
+          "category": "绿叶蔬菜",
+          "price": 3.5,
+          "zone": "蔬菜区",
+          "shelf": "A1",
+          "image_url": null
+        },
+        {
+          "id": "p003",
+          "name": "油麦菜",
+          "category": "绿叶蔬菜",
+          "price": 3.8,
+          "zone": "蔬菜区",
+          "shelf": "A2",
+          "image_url": null
+        },
+        {
+          "id": "p002",
+          "name": "生菜",
+          "category": "绿叶蔬菜",
+          "price": 4.0,
+          "zone": "蔬菜区",
+          "shelf": "A1",
+          "image_url": null
+        }
+      ],
+      "total": 3
+    }
+  },
+  "current_contract": {
+    "status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "query"
+          ],
+          "msg": "Field required",
+          "input": {
+            "message": "推荐绿叶蔬菜"
+          }
+        }
+      ]
+    }
+  },
+  "asr_a": {
+    "status": 200,
+    "body": {
+      "text": "帮我推荐几种绿叶蔬菜，价格在 20 元以下"
+    }
+  },
+  "asr_b": {
+    "status": 200,
+    "body": {
+      "text": "帮我推荐几种绿叶蔬菜，价格在 20 元以下"
+    }
+  },
+  "tts": {
+    "status": 200,
+    "body": {
+      "audio_url": "mock://tts/1ecf15.wav"
+    }
+  },
+  "image_search": {
+    "status": 404,
+    "body": {
+      "detail": "Not Found"
+    }
+  }
+}
