@@ -47,15 +47,25 @@ export type AgentChatResponse = {
   degraded: boolean;
 };
 
-export type Zone = { id: string; name: string; map_x: number; map_y: number };
+export type ZoneKind = "wall_cold" | "block" | "center_island" | "shelf_rows";
+export type Zone = { id: string; name: string; map_x: number; map_y: number; kind: ZoneKind; detail_width: number; detail_height: number };
 export type RouteResponse = { stops: string[]; description: string };
 
 export type ApiError = { code: string; message: string; details?: unknown };
 
 export type Category = { id: string; name: string };
-export type Shelf = { id: string; zone_id: string; code: string; map_x: number; map_y: number };
+export type ShelfSection = { id: string; name: string; keywords: string[] };
+export type Shelf = { id: string; zone_id: string; code: string; name: string; sections: ShelfSection[]; map_x: number; map_y: number; width: number; height: number; approach_x: number; approach_y: number };
 export type ProductUpdate = Partial<Omit<Product, "id">>;
 export type PriceRecord = { product_id: string; price: number; source: "history" | "purchase" | "market"; recorded_at: string };
-export type ShopperProduct = { id: string; name: string; category: string; price: number; unit: string; stock: number; zoneId: string; zoneName: string; shelfId: string; icon: string; description: string };
+export type ShopperProduct = { id: string; name: string; category: string; price: number; unit: string; stock: number; zoneId: string; zoneName: string; shelfId: string; shelfCode: string; locationLabel: string; bayId: string; bayName: string; icon: string; description: string };
 export type ShopperFilters = { category?: string; query?: string; minPrice?: number; maxPrice?: number; count?: number; unit?: string; sort?: string };
 export type ShopperResponse = { reply: string; products: ShopperProduct[]; total: number; filters: ShopperFilters; effective_filters?: ShopperFilters; keepResults: boolean; alternatives?: ShopperProduct[]; fallback_hint?: string | null; needs_clarification?: boolean };
+
+export type ZoneDetail = {
+  zoneId: string; zoneName: string; kind: ZoneKind; width: number; height: number;
+  entrance: { x: number; y: number }; note: string; activeProductId?: string | null;
+  shelves: (Shelf & { target: boolean; products: { id: string; name: string; category: string; price: number; unit: string; stock: number; location: ProductLocation }[] })[];
+  routes: { shelfId: string; shelfCode: string; points: { x: number; y: number }[]; distance: number; steps: string[]; productId?: string | null; locationLabel?: string }[];
+};
+export type ProductLocation = { shelfCode: string; locationLabel: string; bayId: string; bayName: string; x: number; y: number; approach: {x: number; y: number}; side: string };

@@ -1,4 +1,5 @@
 import './freshwalk.css';
+import { overviewFloor, overviewZone, zoneDetailMarkup } from './zone-map';
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -12,6 +13,7 @@ const state = {
   messages: Array.isArray(saved?.messages) ? saved.messages.filter(m => ['user', 'assistant'].includes(m.role) && typeof m.text === 'string').slice(-80) : [],
   location: typeof saved?.location === 'string' ? saved.location : 'entrance',
   displayLimit: 6, busy: false, revision: 0, route: null, targetProduct: null,
+  zoneDetail: null, detailShelf: null, detailProduct: null, detailZoom: 1, detailSearch: "",
   imageProduct: null, imageZone: null, imageController: null,
   list: Array.isArray(saved?.list) ? saved.list.filter(id => typeof id === 'string') : []
 };
@@ -72,7 +74,7 @@ function renderProducts() {
   $('#product-grid').innerHTML = selected.length ? selected.map(product => {
     const p = priceFor(product);
     const inList = state.list.includes(product.id);
-    return `<article class="product-card ${state.targetProduct?.id === product.id ? 'targeted' : ''}" data-detail="${escape(product.id)}"><div class="product-art" data-zone="${escape(product.zoneId)}"><span class="stock-tag">${product.stock > 0 ? '有货 · 新鲜在架' : '暂时缺货'}</span><span class="product-emoji" aria-hidden="true">${escape(product.icon)}</span></div><div class="product-info"><div class="product-name-row"><h3>${escape(product.name)}</h3><span class="product-zone">${escape(product.zoneName)}</span></div><p class="product-desc" title="${escape(product.description)}">${escape(product.description)}</p><div class="product-bottom"><span class="price"><span class="currency">¥</span>${p.price.toFixed(2)}<span class="unit">/${escape(p.unit)}</span></span><div class="product-actions"><button class="list-add ${inList ? 'in-list' : ''}" data-list-add="${escape(product.id)}" aria-label="加入购物清单">🧺</button><button class="go-button" data-product="${escape(product.id)}" aria-label="带我去找${escape(product.name)}">带我去 <span>↗</span></button></div></div></div></article>`;
+    return `<article class="product-card ${state.targetProduct?.id === product.id ? 'targeted' : ''}" data-detail="${escape(product.id)}"><div class="product-art" data-zone="${escape(product.zoneId)}"><span class="stock-tag">${product.stock > 0 ? '有货 · 新鲜在架' : '暂时缺货'}</span><span class="product-emoji" aria-hidden="true">${escape(product.icon)}</span></div><div class="product-info"><div class="product-name-row"><h3>${escape(product.name)}</h3><span class="product-zone">${escape(product.zoneName)}</span></div><p class="product-desc" title="${escape(product.description)}">${escape(product.description)}</p><p class="product-location-label" title="${escape(product.locationLabel||product.shelfId)}">⌖ ${escape(product.locationLabel||product.shelfId)}</p><div class="product-bottom"><span class="price"><span class="currency">¥</span>${p.price.toFixed(2)}<span class="unit">/${escape(p.unit)}</span></span><div class="product-actions"><button class="list-add ${inList ? 'in-list' : ''}" data-list-add="${escape(product.id)}" aria-label="加入购物清单">🧺</button><button class="go-button" data-product="${escape(product.id)}" aria-label="带我去找${escape(product.name)}">带我去 <span>↗</span></button></div></div></div></article>`;
   }).join('') : '<div class="empty-state"><div class="empty-icon">🌱</div><strong>换个条件，再找找新鲜</strong><p>暂时没有符合条件且有库存的商品。<br>试试放宽价格范围，或选择其他类别。</p><button id="empty-reset">查看全部商品</button></div>';
   $('#show-more').hidden = state.products.length <= state.displayLimit;
   $('#show-more').innerHTML = `再看看其他 ${state.products.length - selected.length} 款 <span>↓</span>`;
@@ -120,7 +122,7 @@ function offsetPoint(point, before, after, amount) {
 function routeLayers(route) {
   if (!route?.legs?.length) return '';
   return route.legs.map((leg, index) => {
-    if (leg.length < 2) return '';
+    if (!leg.length) return '';
     const color = legColor(index), offset = index * 3;
     const shifted = leg.map((point, i) => offsetPoint(point, leg[Math.max(0, i - 1)], leg[Math.min(leg.length - 1, i + 1)], offset));
     const layers = [`<polyline class="route-line" stroke="${color}" points="${shifted.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}"/>`];
@@ -141,24 +143,52 @@ function renderMap() {
   const start = nodes[state.location];
   const route = state.route;
   const map = $('#store-map');
-  map.innerHTML = `<title id="svg-map-title">超市商品区地图${route ? (route.multi ? '：购物清单路线' : '：到' + escape(route.zoneName) + '的路线') : ''}</title><desc id="svg-map-description">上方为北。蓝绿色圆点是当前位置，虚线是沿通道行走的路线。区域可点击导航。</desc><defs><pattern id="map-dots" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#e2e7d8"/></pattern></defs><rect x="20" y="18" width="680" height="415" rx="14" fill="url(#map-dots)" stroke="#e5eadd"/>${svgText(682, 38, 'N', 'fill="#a3af96" font-size="12" text-anchor="middle"')}<path d="m682 46-4 8h8Z" fill="#a3af96"/>${svgText(61, 197, '主 通 道', 'fill="#b4bcaa" font-size="10" letter-spacing="2"')}${zones.map(zone => {
-    const x = zone.x + zone.width / 2, y = zone.y;
-    return `<g class="map-zone ${route && (route.multi ? route.zones.includes(zone.id) : route.zoneId === zone.id) ? 'target' : ''}" data-zone="${escape(zone.id)}" tabindex="0" role="button" aria-label="导航到${escape(zone.name)}"><rect class="zone-base" x="${zone.x}" y="${y}" width="${zone.width}" height="${zone.height}" rx="12" fill="${zone.color}" stroke="${zone.color}"/>${svgText(x, y + 38, zone.icon, 'font-size="26" text-anchor="middle"')}${svgText(x, y + 64, zone.name, 'fill="#53674c" font-size="15" font-weight="600" text-anchor="middle"')}${svgText(x, y + 84, zone.label, 'fill="#839076" font-size="9" text-anchor="middle"')}<path d="M${x - 12} ${['dairy'].includes(zone.id) ? y + zone.height : zone.y < 190 ? y + zone.height : y}h24" stroke="#fff" stroke-width="4"/></g>`;
-  }).join('')}<rect x="532" y="387" width="105" height="28" rx="7" fill="#e8eddf"/>${svgText(584, 405, '收银台', 'fill="#829174" font-size="12" text-anchor="middle"')}${svgText(360, 438, '门 店 入 口', 'fill="#80926f" font-size="11" text-anchor="middle"')}${routeLayers(route)}<circle cx="${start.x}" cy="${start.y}" r="15" fill="#17654e15"/><circle cx="${start.x}" cy="${start.y}" r="9" fill="#17654e" stroke="#fff" stroke-width="3"/>${svgText(start.x, start.y + 3, '●', 'fill="white" font-size="8" text-anchor="middle"')}`;
+  map.innerHTML = `<title id="svg-map-title">超市商品区地图${route?'：导航路线':''}</title><desc id="svg-map-description">北向上，浅色通道可步行，带编号的陈列设施可点击查看。位置由顾客手动选择。</desc>${overviewFloor(state.config)}${zones.map(zone=>overviewZone(zone,route?.zones.includes(zone.id),state.config.shelves)).join('')}<g aria-label="收银区"><rect x="532" y="387" width="105" height="28" rx="4" fill="#c9d4cd" stroke="#8da296"/><rect x="539" y="391" width="22" height="15" rx="2" fill="#aabcb3"/><rect x="568" y="391" width="16" height="10" rx="1" fill="#43685a"/>${svgText(603,405,'收银台','font-size="10" fill="#425e4b" text-anchor="middle"')}</g>${svgText(360,440,'门店入口','font-size="10" fill="#58745f" text-anchor="middle"')}${routeLayers(route)}<circle cx="${start.x}" cy="${start.y}" r="14" fill="#17654e18"/><circle cx="${start.x}" cy="${start.y}" r="7" fill="#17654e" stroke="#fff" stroke-width="2.5"/>${svgText(start.x,start.y-18,'你选择的位置','font-size="8" fill="#17654e" text-anchor="middle"')}`;
   renderRoutePanel();
 }
 function renderRoutePanel() {
   const panel = $('#route-panel'), route = state.route;
   if (!route) {
-    panel.innerHTML = '<div class="route-empty-icon">⌁</div><h3>从心仪的商品<br>开始你的路线</h3><p class="route-description">点击商品的“带我去”，或选择地图上的商品区，小鲜会为你规划路线。</p><button class="route-quick-link" data-zone="vegetables">先逛逛蔬菜区 ↗</button>';
+    panel.innerHTML = '<div class="route-empty-icon">⌁</div><h3>从心仪的商品<br>开始你的路线</h3><p class="route-description">点击商品的“带我去”，点击地图商品区查看货架图，也可从区内图发起导航。</p><button class="route-quick-link" data-open-zone="vegetable-zone">查看蔬菜区货架 ↗</button>';
     return;
   }
   if (route.multi) {
     panel.innerHTML = `<div class="route-eyebrow">SHOPPING LIST</div><div class="route-target"><span aria-hidden="true">🧺</span><h3>清单购物路线</h3></div><div class="route-product-name">从${escape(route.fromName)}出发，顺路经过 ${route.stops.length} 个区域<br>${route.stops.map(stop => escape(stop.zoneName)).join(' → ')}</div><div class="route-legs">${route.stops.map((stop, i) => `<span><i style="background:${legColor(i)}"></i>第${i + 1}段 · 前往${escape(stop.zoneName)}（累计${stop.distance}米）</span>`).join('')}</div><div class="route-distance"><div><strong>${route.distance}</strong>米<small>约行走距离</small></div><div><strong>${route.minutes}</strong>分钟<small>预计到达</small></div></div><ol class="route-steps">${route.steps.map((step, i) => `<li><span>${i + 1}</span><div>${escape(step)}</div></li>`).join('')}</ol><button class="clear-route">结束导航</button>`;
+    panel.insertAdjacentHTML('beforeend', `<div class="route-shelf-links">${route.stops.map(stop=>`<button type="button" data-open-zone="${escape(stop.zoneId)}">查看${escape(stop.zoneName)}目标货架 ↗</button>`).join('')}</div>`);
     return;
   }
   const zone = state.config.zones.find(item => item.id === route.zoneId);
-  panel.innerHTML = `<div class="route-eyebrow">LET'S GO</div><div class="route-target"><span aria-hidden="true">${escape(zone.icon)}</span><h3>前往${escape(route.zoneName)}</h3></div><div class="route-product-name">${state.targetProduct ? '寻找：' + escape(state.targetProduct.name) + '<br>' : ''}从${escape(route.fromName)}出发</div><div class="route-distance"><div><strong>${route.distance}</strong>米<small>约行走距离</small></div><div><strong>${route.minutes}</strong>分钟<small>预计到达</small></div></div><ol class="route-steps">${route.steps.map((step, i) => `<li><span>${i + 1}</span><div>${escape(step)}</div></li>`).join('')}</ol><button class="clear-route">结束导航</button>`;
+  panel.innerHTML = `<div class="route-eyebrow">LET'S GO</div><div class="route-target"><span aria-hidden="true">${escape(zone.icon)}</span><h3>前往${escape(route.zoneName)}</h3></div><div class="route-product-name">${state.targetProduct ? '寻找：' + escape(state.targetProduct.name) + '<br>' + escape(state.targetProduct.locationLabel||'') + '<br>' : ''}从${escape(route.fromName)}出发</div><div class="route-distance"><div><strong>${route.distance}</strong>米<small>约行走距离</small></div><div><strong>${route.minutes}</strong>分钟<small>预计到达</small></div></div><ol class="route-steps">${route.steps.map((step, i) => `<li><span>${i + 1}</span><div>${escape(step)}</div></li>`).join('')}</ol><button class="clear-route">结束导航</button>`;
+  const targetShelf = state.config.shelves.find(s=>s.id===state.targetProduct?.shelfId);
+  panel.insertAdjacentHTML('beforeend', `<button type="button" class="route-shelf-link" data-open-zone="${escape(route.zoneId)}">${targetShelf?'查看目标货架 '+escape(targetShelf.code):'查看区内货架'} ↗</button>`);
+}
+let detailRevision = 0;
+function showOverview() {
+  detailRevision++; state.zoneDetail = null; state.detailShelf = null; state.detailProduct = null; state.detailSearch = ''; state.detailZoom = 1;
+  $('#map-section .map-layout').hidden = false;
+  $('#zone-detail').hidden = true;
+}
+function detailTargets(zoneId) {
+  if (state.targetProduct?.zoneId === zoneId) return [state.targetProduct];
+  if (state.route?.multi) return listProducts().filter(p=>p.zoneId===zoneId);
+  return [];
+}
+async function openZoneDetail(zoneId, shelfId = null, productId = null) {
+  const revision = ++detailRevision;
+  const products = detailTargets(zoneId);
+  const chosen = productId || products.find(p=>!shelfId||p.shelfId===shelfId)?.id;
+  const shelfIds = [...new Set([...products.map(p=>p.shelfId), ...(shelfId?[shelfId]:[])])];
+  try {
+    const detail = await api(`/api/shopper/zone-detail?${new URLSearchParams({zone:zoneId,shelves:shelfIds.join(','),...(chosen?{product:chosen}:{})})}`);
+    if (revision !== detailRevision) return;
+    if(state.zoneDetail?.zoneId!==zoneId){state.detailSearch='';state.detailZoom=1;}
+    const chosenShelf=detail.shelves.find(s=>s.products.some(p=>p.id===chosen))?.id;
+    state.zoneDetail = detail; state.detailShelf = shelfId || chosenShelf || detail.routes[0]?.shelfId || shelfIds[0] || null; state.detailProduct = chosen || null;
+    $('#zone-detail').innerHTML = zoneDetailMarkup(detail,state.detailShelf,products.map(p=>p.id));
+    $('#zone-detail').hidden = false;
+    $('[data-zone-search]').value=state.detailSearch; filterZoneProducts(); applyDetailZoom();
+    $('#map-section .map-layout').hidden = true;
+  } catch(error) { if (revision === detailRevision) toast(error.message,true); }
 }
 let routeRevision = 0;
 async function navigateTo(zoneId, product = null, scroll = true) {
@@ -166,7 +196,7 @@ async function navigateTo(zoneId, product = null, scroll = true) {
   try {
     const route = await api(`/api/shopper/route?${new URLSearchParams({ from: state.location, zone: zoneId })}`);
     if (revision !== routeRevision) return;
-    state.route = route; state.targetProduct = product; renderMap(); renderProducts();
+    state.route = route; state.targetProduct = product; showOverview(); renderMap(); renderProducts();
     if (scroll) $('#map-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     toast(route.distance ? `已规划到${route.zoneName}的路线，约 ${route.distance} 米` : `你已在${route.zoneName}`);
   } catch (error) { if (revision === routeRevision) toast(error.message, true); }
@@ -205,7 +235,7 @@ async function openProductDetail(id) {
   $('#detail-zone').textContent = product.zoneName;
   $('#detail-category').textContent = product.category;
   $('#detail-price').innerHTML = `<span class="currency">¥</span>${p.price.toFixed(2)}<span class="unit">/${escape(p.unit)}</span>`;
-  $('#detail-stock').textContent = product.stock > 0 ? `有货 · 库存 ${product.stock} · ${product.shelfId}` : '暂时缺货';
+  $('#detail-stock').textContent = product.stock > 0 ? `有货 · 库存 ${product.stock} · ${product.locationLabel||product.shelfId}` : '暂时缺货';
   $('#detail-desc').textContent = product.description;
   $('#detail-go').dataset.product = product.id;
   $('#detail-add').dataset.listAdd = product.id;
@@ -224,7 +254,7 @@ async function navigateMulti(zoneIds) {
   try {
     const route = await api(`/api/shopper/route-multi?${new URLSearchParams({ from: state.location, zones: zoneIds.join(',') })}`);
     if (revision !== routeRevision) return;
-    state.route = route; state.targetProduct = null; renderMap(); renderProducts();
+    state.route = route; state.targetProduct = null; showOverview(); renderMap(); renderProducts();
     $('#list-dialog').close();
     $('#map-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     toast(`已规划清单路线，共 ${route.stops.length} 站，约 ${route.distance} 米`);
@@ -279,7 +309,7 @@ $('#chat-input').addEventListener('keydown', event => { if (event.key === 'Enter
 $$('[data-prompt]').forEach(button => button.addEventListener('click', () => sendMessage(button.dataset.prompt)));
 $('#reset-chat').addEventListener('click', async () => {
   state.messages = [{ role: 'assistant', text: greeting, time: Date.now() }]; state.filters = {}; $('#chat-input').value = ''; renderMessages();
-  state.route = null; state.targetProduct = null; routeRevision++; renderMap(); await loadProducts(); save(); toast('新的购物对话已准备好');
+  state.route = null; state.targetProduct = null; routeRevision++; showOverview(); renderMap(); await loadProducts(); save(); toast('新的购物对话已准备好');
 });
 $$('.category-tabs button').forEach(button => button.addEventListener('click', () => {
   state.filters = { ...state.filters, category: button.dataset.category }; delete state.filters.query; delete state.filters.count;
@@ -309,13 +339,66 @@ $('#product-grid').addEventListener('click', event => {
   if (card) openProductDetail(card.dataset.detail);
 });
 $('#show-more').addEventListener('click', () => { state.displayLimit += 6; renderProducts(); });
-$('#store-map').addEventListener('click', event => { const el = event.target.closest('[data-zone]'); if (el) navigateTo(el.dataset.zone); });
-$('#store-map').addEventListener('keydown', event => { if (['Enter', ' '].includes(event.key) && event.target.dataset.zone) { event.preventDefault(); navigateTo(event.target.dataset.zone); } });
+$('#store-map').addEventListener('click', event => { const el = event.target.closest('[data-zone]'); if (el) openZoneDetail(el.dataset.zone); });
+$('#store-map').addEventListener('keydown', event => { if (['Enter', ' '].includes(event.key) && event.target.dataset.zone) { event.preventDefault(); openZoneDetail(event.target.dataset.zone); } });
 $('#route-panel').addEventListener('click', event => {
-  const zone = event.target.closest('[data-zone]'); if (zone) navigateTo(zone.dataset.zone);
-  if (event.target.closest('.clear-route')) { state.route = null; state.targetProduct = null; routeRevision++; renderMap(); renderProducts(); }
+  const zone = event.target.closest('[data-open-zone]'); if (zone) openZoneDetail(zone.dataset.openZone);
+  if (event.target.closest('.clear-route')) { state.route = null; state.targetProduct = null; routeRevision++; showOverview(); renderMap(); renderProducts(); }
 });
-$('#location-select').addEventListener('change', event => { state.location = event.target.value; save(); if (state.route?.multi) navigateMulti(state.route.zones); else if (state.route) navigateTo(state.route.zoneId, state.targetProduct, false); else { routeRevision++; renderMap(); } });
+
+$('#zone-detail').addEventListener('click', event => {
+  if (event.target.closest('[data-map-back]')) { showOverview(); return; }
+  const zoom = event.target.closest('[data-map-zoom]');
+  if(zoom){applyDetailZoom(zoom.dataset.mapZoom);return;}
+  const pin = event.target.closest('[data-locate-product]');
+  if(pin&&state.zoneDetail){openZoneDetail(state.zoneDetail.zoneId,null,pin.dataset.locateProduct);return;}
+  const shelf = event.target.closest('[data-shelf-id]');
+  if (shelf && state.zoneDetail) { openZoneDetail(state.zoneDetail.zoneId,shelf.dataset.shelfId); return; }
+  const product = event.target.closest('[data-shelf-product]');
+  if (product) { openProductDetail(product.dataset.shelfProduct); return; }
+  const zone = event.target.closest('[data-navigate-zone]');
+  if (zone) navigateTo(zone.dataset.navigateZone, state.targetProduct?.zoneId===zone.dataset.navigateZone?state.targetProduct:null);
+});
+$('#zone-detail').addEventListener('keydown', event => {
+  const pin=event.target.closest('g[data-locate-product]');
+  if(pin&&['Enter',' '].includes(event.key)){event.preventDefault();openZoneDetail(state.zoneDetail.zoneId,null,pin.dataset.locateProduct);return;}
+  const shelf = event.target.closest('g[data-shelf-id]');
+  if (shelf && ['Enter',' '].includes(event.key)) {
+    event.preventDefault(); openZoneDetail(state.zoneDetail.zoneId,shelf.dataset.shelfId);
+  }
+});
+
+function filterZoneProducts(){
+  const query=state.detailSearch.trim().toLowerCase();let matches=0;
+  $$('#zone-detail [data-product-name]').forEach(row=>{row.hidden=!row.dataset.productName.toLowerCase().includes(query);if(!row.hidden)matches++;});
+  $$('#zone-detail .shelf-product-group').forEach(group=>{group.hidden=![...group.querySelectorAll('[data-product-name]')].some(row=>!row.hidden);});
+  $('#zone-detail .zone-search-empty').hidden=matches>0;
+}
+function applyDetailZoom(action){
+  if(action==='reset')state.detailZoom=1;
+  if(action==='in')state.detailZoom=Math.min(2.5,state.detailZoom+.25);
+  if(action==='out')state.detailZoom=Math.max(1,state.detailZoom-.25);
+  const svg=$('#zone-detail .zone-detail-svg');if(!svg)return;
+  svg.style.width=`${state.detailZoom*100}%`;
+  $('#zone-detail .zone-detail-map-viewport').style.maxHeight=state.detailZoom>1?'460px':'none';
+  $('[data-map-scale]').textContent=`${Math.round(state.detailZoom*100)}%`;
+  $('[data-map-zoom="out"]').disabled=state.detailZoom<=1;
+  $('[data-map-zoom="in"]').disabled=state.detailZoom>=2.5;
+  const product=state.zoneDetail.shelves.flatMap(s=>s.products).find(p=>p.id===state.detailProduct);
+  if(product?.location){const viewport=$('#zone-detail .zone-detail-map-viewport');viewport.scrollLeft=product.location.x/state.zoneDetail.width*svg.clientWidth-viewport.clientWidth/2;viewport.scrollTop=product.location.y/state.zoneDetail.height*svg.clientHeight-viewport.clientHeight/2;}
+}
+$('#zone-detail').addEventListener('input',event=>{if(event.target.matches('[data-zone-search]')){state.detailSearch=event.target.value;filterZoneProducts();}});
+let overviewZoom=1;
+$('#map-section').addEventListener('click',event=>{
+  const button=event.target.closest('[data-overview-zoom]');if(!button)return;
+  const action=button.dataset.overviewZoom;
+  overviewZoom=action==='reset'?1:Math.max(1,Math.min(2.5,overviewZoom+(action==='in' ? .25 : -.25)));
+  $('#store-map').style.width=`${overviewZoom*100}%`;
+  $('[data-overview-scale]').textContent=`${Math.round(overviewZoom*100)}%`;
+  $('[data-overview-zoom="out"]').disabled=overviewZoom<=1;
+  $('[data-overview-zoom="in"]').disabled=overviewZoom>=2.5;
+});
+$('#location-select').addEventListener('change', event => { state.location = event.target.value; save(); if (state.route?.multi) navigateMulti(state.route.zones); else if (state.route) navigateTo(state.route.zoneId, state.targetProduct, false); else { routeRevision++; showOverview(); renderMap(); } });
 $('#help-button').addEventListener('click', () => $('#help-dialog').showModal());
 $$('[data-close]').forEach(button => button.addEventListener('click', () => document.getElementById(button.dataset.close).close()));
 $$('dialog').forEach(dialog => dialog.addEventListener('click', event => { const rect = dialog.getBoundingClientRect(); if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close(); }));
@@ -349,8 +432,9 @@ async function refreshCatalog() {
     state.catalog = data.products;
     state.list = state.list.filter(id => state.catalog.some(p => p.id === id && p.stock > 0));
     if (state.targetProduct && !state.catalog.some(p => p.id === state.targetProduct.id && p.stock > 0)) {
-      state.route = null; state.targetProduct = null; routeRevision++; renderMap();
+      state.route = null; state.targetProduct = null; routeRevision++; showOverview(); renderMap();
     }
+    if (state.zoneDetail) await openZoneDetail(state.zoneDetail.zoneId,state.detailShelf,state.detailProduct);
     renderListCount(); save();
     $('#image-product-select').innerHTML = '<option value="">请选择商品</option>' + state.catalog.filter(p=>p.stock>0).map(p=>`<option value="${escape(p.id)}">${escape(p.name)} · ${escape(p.zoneName)}</option>`).join('');
   } catch (error) { toast(error.message, true); }

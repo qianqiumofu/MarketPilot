@@ -22,11 +22,14 @@ def clean(filters):
 
 
 def product_view(product):
+    from ..navigation.merchandising import product_location
+    position = product_location(product)
     meta = next((p for p in STORE['products'] if p['name'] == product.name), {})
     zone = next(z for z in ZONES if z.id == product.zone_id)
     return dict(id=product.id, name=product.name, category=CATEGORIES.get(product.category_id, product.category_id),
                 price=product.current_price, unit=product.unit.removeprefix('元/'), stock=product.stock,
                 zoneId=product.zone_id, zoneName=zone.name, shelfId=product.shelf_id,
+                shelfCode=position['shelfCode'], locationLabel=position['locationLabel'], bayId=position['bayId'], bayName=position['bayName'],
                 icon=meta.get('icon', '🛒'), description=meta.get('description', '门店在售商品 · '+product.shelf_id))
 
 
@@ -126,6 +129,12 @@ def guide(message, previous=None):
         return dict(reply=clarification, filters=f, keepResults=True, needs_clarification=True, products=[], total=0)
     if not understood:
         return dict(reply='请告诉我商品名称、类别或单价，例如“每斤20元以内的鱼”。', filters=f, keepResults=True, products=[], total=0)
+    return resolve_filters(f)
+
+
+def resolve_filters(f):
+    """Shared catalog decisions for both rule and model understanding."""
+    f = clean(f)
     if f.get('category') and not f.get('query') and f.get('maxPrice') is None and f.get('minPrice') is None and f.get('sort') != 'price-asc':
         return dict(reply='好的，想把单价控制在多少元以内？', filters=f, keepResults=True, needs_clarification=True, products=[], total=0)
     found = matching(f)

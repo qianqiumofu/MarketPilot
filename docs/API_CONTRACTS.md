@@ -99,3 +99,50 @@ canonical `/api/agent/chat` 增加 needs_clarification、fallback_hint、degrade
 图片仍只能经 `/api/vision/recognize` 上传，再将完整VisionResult交给 `/api/recommendations/by-vision`。真实视觉服务出错返回503，不伪装Mock识别成功；人工确认路径仍可用。
 
 生产构建由FastAPI提供：顾客端 `/`、工作台 `/admin/`。未匹配API返回JSON 404，不回退为首页。部署默认只监听127.0.0.1。
+
+## 阶段1：运行期设置（2026-11-05）
+
+| 接口 | 契约 |
+| --- | --- |
+| GET /api/settings/ai | 返回 `{source,mode,active_profile_id,profiles}`；source为env/database，mode为mock/profile；profile仅包含id/name/base_url/model/key_mask |
+| POST /api/settings/ai/profiles | `{name,base_url,model,api_key}`；新增返回201及脱敏完整状态，不自动启用 |
+| PATCH /api/settings/ai/profiles/{id} | 部分修改；api_key空串保留原值，显式null无效；返回脱敏完整状态 |
+| POST /api/settings/ai/profiles/{id}/activate | 下一次图片识别使用该配置；返回脱敏完整状态 |
+| POST /api/settings/ai/mock | 切回mock并清空启用ID；保留已存配置 |
+| DELETE /api/settings/ai/profiles/{id} | 删除非启用配置；启用项409，不存在404；返回脱敏完整状态 |
+| GET /api/settings/endpoints | 从OpenAPI生成`{method,path,summary,module}[]`，排除静态资源及兜底路由 |
+
+新配置密钥不能为空；base_url仅接受无用户名、密码、查询串和fragment的HTTP(S)前缀。输入验证错误仅返回通用422消息，不回显密钥。SQLite app_settings保存运行期配置；env仍为无持久化模式时的默认来源。health.mock_ai与shopper/config的视觉模式随设置更新；文字导购模式详见阶段2。设置接口属于无鉴权的本机演示功能。
+
+
+## 阶段2：模型文字导购（2026-11-05）
+
+`POST /api/shopper/chat` 输入保持 `{message,filters}`。mock响应与原有规则完全一致。启用模型配置后，使用LLM的base_url/model/api_key调用兼容chat/completions的服务；工作台profile会同时设置LLM及视觉配置。每次请求附带当前在售商品摘要和当前条件，模型只输出 `{reply,filters}`；filters补丁字段省略保留、null清除，商品卡来自后端重新匹配，模型不能指定商品卡数据。既有明确价格、类别、预算澄清逻辑保留。
+
+成功返回原有products/total/filters/effective_filters/keepResults/alternatives/fallback_hint等业务字段，以及 `mode:llm,degraded:false`。无有效筛选条件时可以只返回对话，keepResults=true。缺预算、缺货和放宽提示由规则服务提供。90秒总超时、HTTP错误、JSON解析错误、未知字段或非法筛选均回退完整规则结果，加 `mode:rule,degraded:true,degradation_hint`，reply前加回退说明；fallback_hint仍专用于预算放宽，不被服务故障覆盖。错误内容和凭据不回传。
+
+工作台API清单展示已按用户要求移除，/api/settings/endpoints及/docs保留供开发者使用。canonical /api/agent/chat不变。
+
+
+2026-11-05兼容性复核：文字请求时限改为90秒，接受标准JSON代码围栏后仍严格校验字段；图片网络等待改为90秒。单进程文字与图片共享一个在途请求名额，不自动重试；发生429、超时或取消后至少冷却30秒（429尊重更长的Retry-After秒数），期间直接走原有降级路径。此保护不控制其他应用对同一模型账号的调用。
+
+
+## 阶段3+4：货架地图契约（2026-11-05）
+
+- GET /api/shopper/config：zone增加kind（wall_cold/block/center_island/shelf_rows）和detail（width/height/entrance{x,y}）；增加shelves数组，元素与GET /api/shelves一致。
+- Zone增加kind/detail_width/detail_height；Shelf保留id/zone_id/code/map_x/map_y并增加width/height/approach_x/approach_y。货架坐标以区内画布为基准，map_x/map_y为货架中心；approach为取货侧接近点。稳定ID和商品归属不变。
+- GET /api/shopper/zone-detail?zone=vegetable-zone&shelves=shelf-v02,shelf-v03：返回zoneId/zoneName/kind/width/height/entrance/note、shelves和routes。shelves可省略，浏览布局而不指定目标；无效区域或跨区/不存在货架返回422。重复目标去重。
+- shelves元素包含布局字段、target和products（id/name/category/price/unit/stock）。商品库存0仍展示并标明缺货；价格为原生计价单位。来源与在售商品列表相同，实时读取。
+- routes元素为shelfId/shelfCode/points{x,y}[]/distance/steps；每条独立从本区入口到该货架接近点，不表示多个货架之间的最短访问顺序。区内正交通道避开货架外扩12画布单位的空间，距离按演示比例估算。
+- 大地图route-multi的legs各自包含完整起点和终点，相邻段共享端点；flattened points继续省去相邻重复点。购物清单的大地图区域顺序仍为既有最优访问顺序。
+
+布局的kind/尺寸以及货架坐标在SQLite兼容迁移；商品业务数据不覆盖。前端区域点击由直接导航改为查看区域货架图，导航仍可从商品卡或区内图发起。
+
+
+## 商品陈列段与更细地图（2026-11-05）
+
+Shelf增加name和sections（id/name/keywords）数组，元数据由fixture提供。每个既有货架有A/B/C三个段；商品按名称中最长匹配关键词归段，无匹配则归入A段。每段中心x作为商品锚点，取货侧由approach_y相对于货架中心确定。
+
+ShopperProduct增加shelfCode/locationLabel/bayId/bayName。`GET /api/shopper/zone-detail`增加可选`product=商品ID`：校验商品属于当前区，自动把其货架加入目标；activeProductId回传选中商品。shelves.products增加location（shelfCode/locationLabel/bayId/bayName/x/y/approach{x,y}/side）。对应routes的终点为该商品陈列段取货侧，增加productId和locationLabel；其他货架或无product时保持原先整架接近点语义。不存在或跨区商品返回422。
+
+这些字段表示演示陈列段，不代表实店精确格位或层高；商品业务表和已有位置ID没有更改。顾客前端可按商品名过滤区内列表并定位到段；两级地图支持缩放，默认100%显示完整区内图。

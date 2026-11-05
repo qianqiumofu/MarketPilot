@@ -2,7 +2,7 @@
 import heapq
 import itertools
 import math
-from ...data import STORE, ZONE_IDS
+from ...data import STORE, ZONE_IDS, SHELVES
 
 
 def node_id(value):
@@ -15,7 +15,7 @@ MAP_ZONES = [{**z, 'id': node_id(z['id']), 'node': node_id(z['node'])} for z in 
 
 
 def config():
-    return dict(aiConfigured=False, visionMode='mock', demo=True, zones=MAP_ZONES, nodes=NODES, edges=EDGES,
+    return dict(aiConfigured=False, visionMode='mock', demo=True, zones=MAP_ZONES, shelves=[s.model_dump() for s in SHELVES], nodes=NODES, edges=EDGES,
                 locations=[dict(id=key, name=value['name']) for key, value in NODES.items() if value.get('name')])
 
 
@@ -64,7 +64,8 @@ def route(start, targets):
         stops.append(dict(zoneId=target, zoneName=zones[target]['name'], distance=round(accumulated*.09)))
         steps.append(f'第{index+1}站：到达{zones[target]["name"]}入口，请按货架标识寻找商品')
         segment = [{**NODES[key], 'id': key} for key in (path[1:] if points else path)]
-        leg_points.append(segment)
+        # Each colored leg needs its starting point, even when flattened points omit duplicates.
+        leg_points.append([{**NODES[key], 'id': key} for key in path])
         points.extend(segment)
     meters = round(total*.09)
     return dict(fromName=NODES[start]['name'], multi=len(order)>1, zones=list(order), zoneId=order[-1],

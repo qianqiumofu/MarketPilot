@@ -5,6 +5,7 @@ import json
 from ...config import get_settings
 from .client import AIClient
 from ...schemas import VisionResult
+from ...modules.settings.service import effective_settings
 
 
 class VisionProvider(ABC):
@@ -29,14 +30,18 @@ class MockVisionProvider(VisionProvider):
 
 
 def get_vision_provider() -> VisionProvider:
-    return MockVisionProvider() if get_settings().mock_ai else MultimodalVisionProvider()
+    settings = effective_settings(get_settings())
+    return MockVisionProvider() if settings.mock_ai else MultimodalVisionProvider(settings)
 
 
 class MultimodalVisionProvider(VisionProvider):
+    def __init__(self, settings=None):
+        self.settings = settings
+
     async def recognize(self, *, content: bytes, filename: str) -> VisionResult:
-        settings = get_settings()
+        settings = self.settings if self.settings is not None else effective_settings(get_settings())
         from ...data import CATEGORIES
-        client = AIClient(base_url=settings.vision_base_url, api_key=settings.vision_api_key)
+        client = AIClient(base_url=settings.vision_base_url, api_key=settings.vision_api_key, timeout=90.0)
         image = base64.b64encode(content).decode('ascii')
         mime = 'image/png' if content.startswith(b'\x89PNG') else 'image/webp' if content.startswith(b'RIFF') else 'image/jpeg'
         response = await client.post_json('chat/completions', {

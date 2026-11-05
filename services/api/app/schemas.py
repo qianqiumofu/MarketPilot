@@ -42,6 +42,15 @@ class Zone(BaseModel):
     name: str
     map_x: int
     map_y: int
+    kind: Literal['wall_cold', 'block', 'center_island', 'shelf_rows'] = 'block'
+    detail_width: int = 480
+    detail_height: int = 300
+
+
+class ShelfSection(BaseModel):
+    id: str
+    name: str
+    keywords: list[str] = Field(default_factory=list)
 
 
 class Shelf(BaseModel):
@@ -50,6 +59,12 @@ class Shelf(BaseModel):
     code: str
     map_x: int
     map_y: int
+    width: int = 130
+    height: int = 100
+    approach_x: int = 0
+    approach_y: int = 0
+    name: str = ''
+    sections: list[ShelfSection] = Field(default_factory=list)
 
 
 class PriceRecord(BaseModel):

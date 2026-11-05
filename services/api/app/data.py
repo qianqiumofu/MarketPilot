@@ -64,16 +64,46 @@ def initialize_database() -> None:
         CREATE TABLE IF NOT EXISTS shelves(id TEXT PRIMARY KEY, zone_id TEXT NOT NULL, code TEXT NOT NULL, map_x INTEGER, map_y INTEGER);
         """)
         connection.executemany("INSERT OR IGNORE INTO categories VALUES (?,?)", list(CATEGORIES.items()))
-        connection.executemany("INSERT OR IGNORE INTO zones VALUES (?,?,?,?)", [(z.id,z.name,z.map_x,z.map_y) for z in ZONES])
-        connection.executemany("INSERT OR IGNORE INTO shelves VALUES (?,?,?,?,?)", [(s.id,s.zone_id,s.code,s.map_x,s.map_y) for s in SHELVES])
+        connection.executemany("INSERT OR IGNORE INTO zones(id,name,map_x,map_y) VALUES (?,?,?,?)", [(z.id,z.name,z.map_x,z.map_y) for z in ZONES])
+        connection.executemany("INSERT OR IGNORE INTO shelves(id,zone_id,code,map_x,map_y) VALUES (?,?,?,?,?)", [(s.id,s.zone_id,s.code,s.map_x,s.map_y) for s in SHELVES])
+        for table, columns in {
+            'zones': {'kind': "TEXT NOT NULL DEFAULT 'block'", 'detail_width': 'INTEGER NOT NULL DEFAULT 480', 'detail_height': 'INTEGER NOT NULL DEFAULT 300'},
+            'shelves': {name: 'INTEGER NOT NULL DEFAULT 0' for name in ('width', 'height', 'approach_x', 'approach_y')},
+        }.items():
+            existing = {row['name'] for row in connection.execute(f'PRAGMA table_info({table})')}
+            for name, definition in columns.items():
+                if name not in existing:
+                    connection.execute(f'ALTER TABLE {table} ADD COLUMN {name} {definition}')
+        connection.executemany('UPDATE zones SET kind=?,detail_width=?,detail_height=? WHERE id=?',
+                               [(z.kind,z.detail_width,z.detail_height,z.id) for z in ZONES])
+        connection.executemany('UPDATE shelves SET map_x=?,map_y=?,width=?,height=?,approach_x=?,approach_y=? WHERE id=?',
+                               [(s.map_x,s.map_y,s.width,s.height,s.approach_x,s.approach_y,s.id) for s in SHELVES])
         if not connection.execute("SELECT 1 FROM schema_migrations WHERE version=1").fetchone():
             for item in STORE['products']:
+                if item.get('seedVersion', 1) > 1:
+                    continue
                 if item['id'] in {'bok-choy', 'lettuce', 'bass', 'apple'}:
                     continue
                 zone = ZONE_IDS[item['zoneId']]
                 shelf = next(s.id for s in SHELVES if s.zone_id == zone)
                 connection.execute("INSERT OR IGNORE INTO products VALUES (?,?,?,?,?,?,?,?,?)", ('fw-'+item['id'],item['name'],CATEGORY_IDS[item['category']],None,item['price'],'元/'+item['unit'],item['stock'],zone,shelf))
             connection.execute("INSERT INTO schema_migrations VALUES (1)")
+        if not connection.execute('SELECT 1 FROM schema_migrations WHERE version=2').fetchone():
+            for item in STORE['products']:
+                if item.get('seedVersion') != 2:
+                    continue
+                zone = ZONE_IDS[item['zoneId']]
+                shelf = next(s for s in SHELVES if s.id == item['shelfId'] and s.zone_id == zone)
+                product = Product(id='fw-'+item['id'], name=item['name'], category_id=CATEGORY_IDS[item['category']],
+                                  current_price=item['price'], unit='元/'+item['unit'], stock=item['stock'],
+                                  zone_id=zone, shelf_id=shelf.id)
+                inserted = connection.execute('''INSERT INTO products
+                    SELECT :id,:name,:category_id,:image_url,:current_price,:unit,:stock,:zone_id,:shelf_id
+                    WHERE NOT EXISTS (SELECT 1 FROM products WHERE id=:id OR name=:name)''', product.model_dump())
+                if inserted.rowcount:
+                    connection.execute('INSERT INTO price_history(product_id,price,source,recorded_at) VALUES (?,?,?,?)',
+                                       (product.id,product.current_price,'history',datetime.now(timezone.utc).isoformat()))
+            connection.execute('INSERT INTO schema_migrations VALUES (2)')
         connection.commit()
 
 
@@ -111,10 +141,10 @@ STORE = json.loads((Path(__file__).parent / 'fixtures/store.json').read_text(enc
 CATEGORIES = {'leafy_vegetable':'绿叶蔬菜','vegetable':'蔬菜','fish':'鱼类','seafood':'海鲜','fruit':'水果','meat':'肉禽','dairy':'乳品','bakery':'烘焙'}
 CATEGORY_IDS = {name:key for key,name in CATEGORIES.items()}
 ZONE_IDS = {'vegetables':'vegetable-zone','seafood':'aquatic-zone','fruits':'fruit-zone','meat':'meat-zone','dairy':'dairy-zone','bakery':'bakery-zone'}
-ZONES = [Zone(id=ZONE_IDS[z['id']],name=z['name'],map_x=z['x'],map_y=z['y']) for z in STORE['zones']]
+ZONES = [Zone(id=ZONE_IDS[z['id']],name=z['name'],map_x=z['x'],map_y=z['y'],kind=z['kind'],
+              detail_width=z['detail']['width'],detail_height=z['detail']['height']) for z in STORE['zones']]
 ZONES += [Zone(id='entrance',name='入口',map_x=360,map_y=405),Zone(id='checkout',name='收银台',map_x=584,map_y=365)]
-SHELVES = [Shelf(id='shelf-v02',zone_id='vegetable-zone',code='V-02',map_x=300,map_y=80),Shelf(id='shelf-v03',zone_id='vegetable-zone',code='V-03',map_x=380,map_y=80),Shelf(id='shelf-f01',zone_id='fruit-zone',code='F-01',map_x=100,map_y=80),Shelf(id='shelf-a01',zone_id='aquatic-zone',code='A-01',map_x=550,map_y=80)]
-SHELVES += [Shelf(id='shelf-'+key+'01',zone_id=ZONE_IDS[key],code=key.upper()+'-01',map_x=100,map_y=280) for key in ('meat','dairy','bakery')]
+SHELVES = [Shelf(**shelf) for shelf in STORE['shelves']]
 CATEGORY_PLACEMENT = {key: (zone,next(s.id for s in SHELVES if s.zone_id==zone)) for key,zone in {'leafy_vegetable':'vegetable-zone','vegetable':'vegetable-zone','fish':'aquatic-zone','seafood':'aquatic-zone','fruit':'fruit-zone','meat':'meat-zone','dairy':'dairy-zone','bakery':'bakery-zone'}.items()}
 CATEGORY_PLACEMENT['leafy_vegetable'] = ('vegetable-zone','shelf-v03')
 

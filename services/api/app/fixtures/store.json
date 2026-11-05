@@ -388,6 +388,2046 @@
         "牛角包"
       ],
       "zoneName": "烘焙区"
+    },
+    {
+      "id": "basic-001",
+      "name": "小油菜",
+      "category": "绿叶蔬菜",
+      "price": 5.2,
+      "unit": "斤",
+      "stock": 25,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v03",
+      "icon": "🥬",
+      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "aliases": [
+        "油菜"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-002",
+      "name": "茼蒿",
+      "category": "绿叶蔬菜",
+      "price": 7.5,
+      "unit": "斤",
+      "stock": 32,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v03",
+      "icon": "🥬",
+      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "aliases": [
+        "蓬蒿菜"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-003",
+      "name": "空心菜",
+      "category": "绿叶蔬菜",
+      "price": 6.2,
+      "unit": "斤",
+      "stock": 39,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v03",
+      "icon": "🥬",
+      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "aliases": [
+        "蕹菜"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-004",
+      "name": "红苋菜",
+      "category": "绿叶蔬菜",
+      "price": 5.8,
+      "unit": "斤",
+      "stock": 46,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v03",
+      "icon": "🥬",
+      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "aliases": [
+        "苋菜"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-005",
+      "name": "韭菜",
+      "category": "绿叶蔬菜",
+      "price": 6.5,
+      "unit": "斤",
+      "stock": 53,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v03",
+      "icon": "🥬",
+      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "aliases": [
+        "韭"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-006",
+      "name": "娃娃菜",
+      "category": "绿叶蔬菜",
+      "price": 5.9,
+      "unit": "袋",
+      "stock": 60,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v03",
+      "icon": "🥬",
+      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "aliases": [
+        "小白菜心"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-007",
+      "name": "油菜心",
+      "category": "绿叶蔬菜",
+      "price": 6.9,
+      "unit": "斤",
+      "stock": 67,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v03",
+      "icon": "🥬",
+      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "aliases": [
+        "嫩菜心"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-008",
+      "name": "芥菜",
+      "category": "绿叶蔬菜",
+      "price": 5.6,
+      "unit": "斤",
+      "stock": 74,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v03",
+      "icon": "🥬",
+      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "aliases": [
+        "大芥菜"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-009",
+      "name": "豌豆苗",
+      "category": "绿叶蔬菜",
+      "price": 12.8,
+      "unit": "盒",
+      "stock": 18,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v03",
+      "icon": "🥬",
+      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "aliases": [
+        "豆苗"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-010",
+      "name": "西洋菜",
+      "category": "绿叶蔬菜",
+      "price": 8.5,
+      "unit": "斤",
+      "stock": 25,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v03",
+      "icon": "🥬",
+      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "aliases": [
+        "豆瓣菜"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-011",
+      "name": "土豆",
+      "category": "蔬菜",
+      "price": 2.8,
+      "unit": "斤",
+      "stock": 32,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v02",
+      "icon": "🥕",
+      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "aliases": [
+        "马铃薯"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-012",
+      "name": "胡萝卜",
+      "category": "蔬菜",
+      "price": 3.5,
+      "unit": "斤",
+      "stock": 39,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v02",
+      "icon": "🥕",
+      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "aliases": [
+        "红萝卜"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-013",
+      "name": "白萝卜",
+      "category": "蔬菜",
+      "price": 2.5,
+      "unit": "斤",
+      "stock": 46,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v02",
+      "icon": "🥕",
+      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "aliases": [
+        "萝卜"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-014",
+      "name": "紫茄子",
+      "category": "蔬菜",
+      "price": 4.8,
+      "unit": "斤",
+      "stock": 53,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v02",
+      "icon": "🥕",
+      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "aliases": [
+        "茄子"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-015",
+      "name": "西兰花",
+      "category": "蔬菜",
+      "price": 7.8,
+      "unit": "斤",
+      "stock": 60,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v02",
+      "icon": "🥕",
+      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "aliases": [
+        "绿花菜"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-016",
+      "name": "花菜",
+      "category": "蔬菜",
+      "price": 5.8,
+      "unit": "斤",
+      "stock": 67,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v02",
+      "icon": "🥕",
+      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "aliases": [
+        "菜花"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-017",
+      "name": "冬瓜",
+      "category": "蔬菜",
+      "price": 2.9,
+      "unit": "斤",
+      "stock": 74,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v02",
+      "icon": "🥕",
+      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "aliases": [
+        "白冬瓜"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-018",
+      "name": "南瓜",
+      "category": "蔬菜",
+      "price": 3.9,
+      "unit": "斤",
+      "stock": 18,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v02",
+      "icon": "🥕",
+      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "aliases": [
+        "老南瓜"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-019",
+      "name": "莲藕",
+      "category": "蔬菜",
+      "price": 6.8,
+      "unit": "斤",
+      "stock": 25,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v02",
+      "icon": "🥕",
+      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "aliases": [
+        "藕"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-020",
+      "name": "香菇",
+      "category": "蔬菜",
+      "price": 10.8,
+      "unit": "盒",
+      "stock": 32,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v02",
+      "icon": "🥕",
+      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "aliases": [
+        "鲜香菇"
+      ],
+      "zoneName": "蔬菜区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-021",
+      "name": "红心火龙果",
+      "category": "水果",
+      "price": 8.8,
+      "unit": "斤",
+      "stock": 39,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "火龙果"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-022",
+      "name": "猕猴桃",
+      "category": "水果",
+      "price": 12.8,
+      "unit": "盒",
+      "stock": 46,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "奇异果"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-023",
+      "name": "雪梨",
+      "category": "水果",
+      "price": 5.9,
+      "unit": "斤",
+      "stock": 53,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "梨"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-024",
+      "name": "哈密瓜",
+      "category": "水果",
+      "price": 4.9,
+      "unit": "斤",
+      "stock": 60,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "甜瓜"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-025",
+      "name": "西瓜",
+      "category": "水果",
+      "price": 2.9,
+      "unit": "斤",
+      "stock": 67,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "黑美人西瓜"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-026",
+      "name": "草莓",
+      "category": "水果",
+      "price": 19.8,
+      "unit": "盒",
+      "stock": 74,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "鲜草莓"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-027",
+      "name": "蓝莓",
+      "category": "水果",
+      "price": 15.8,
+      "unit": "盒",
+      "stock": 18,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "鲜蓝莓"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-028",
+      "name": "鲜柠檬",
+      "category": "水果",
+      "price": 3.5,
+      "unit": "个",
+      "stock": 25,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "柠檬"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-029",
+      "name": "沃柑",
+      "category": "水果",
+      "price": 6.8,
+      "unit": "斤",
+      "stock": 32,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "柑橘"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-030",
+      "name": "小台芒",
+      "category": "水果",
+      "price": 8.9,
+      "unit": "斤",
+      "stock": 39,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "芒果"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-031",
+      "name": "山竹",
+      "category": "水果",
+      "price": 24.8,
+      "unit": "斤",
+      "stock": 46,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "鲜山竹"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-032",
+      "name": "荔枝",
+      "category": "水果",
+      "price": 15.8,
+      "unit": "斤",
+      "stock": 53,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "妃子笑"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-033",
+      "name": "桂圆",
+      "category": "水果",
+      "price": 11.8,
+      "unit": "斤",
+      "stock": 60,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "龙眼"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-034",
+      "name": "金帅苹果",
+      "category": "水果",
+      "price": 7.8,
+      "unit": "斤",
+      "stock": 67,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "金冠苹果"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-035",
+      "name": "皇冠梨",
+      "category": "水果",
+      "price": 4.8,
+      "unit": "斤",
+      "stock": 74,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "鸭梨"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-036",
+      "name": "圣女果",
+      "category": "水果",
+      "price": 6.9,
+      "unit": "斤",
+      "stock": 18,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "小番茄"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-037",
+      "name": "蜜桃",
+      "category": "水果",
+      "price": 8.5,
+      "unit": "斤",
+      "stock": 25,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "水蜜桃"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-038",
+      "name": "李子",
+      "category": "水果",
+      "price": 7.9,
+      "unit": "斤",
+      "stock": 32,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "鲜李子"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-039",
+      "name": "青提",
+      "category": "水果",
+      "price": 13.8,
+      "unit": "斤",
+      "stock": 39,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "无籽青提"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-040",
+      "name": "西梅",
+      "category": "水果",
+      "price": 16.8,
+      "unit": "盒",
+      "stock": 46,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍎",
+      "description": "当季鲜果陈列，价格按标示单位计算",
+      "aliases": [
+        "鲜西梅"
+      ],
+      "zoneName": "水果区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-041",
+      "name": "黄花鱼",
+      "category": "鱼类",
+      "price": 22.8,
+      "unit": "斤",
+      "stock": 53,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🐟",
+      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "aliases": [
+        "黄鱼"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-042",
+      "name": "黑鱼",
+      "category": "鱼类",
+      "price": 18.8,
+      "unit": "斤",
+      "stock": 60,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🐟",
+      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "aliases": [
+        "乌鱼"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-043",
+      "name": "武昌鱼",
+      "category": "鱼类",
+      "price": 14.8,
+      "unit": "斤",
+      "stock": 67,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🐟",
+      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "aliases": [
+        "鳊鱼"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-044",
+      "name": "鲢鱼",
+      "category": "鱼类",
+      "price": 8.9,
+      "unit": "斤",
+      "stock": 74,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🐟",
+      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "aliases": [
+        "白鲢"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-045",
+      "name": "鳙鱼头",
+      "category": "鱼类",
+      "price": 15.8,
+      "unit": "斤",
+      "stock": 18,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🐟",
+      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "aliases": [
+        "花鲢鱼头"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-046",
+      "name": "鲳鱼",
+      "category": "鱼类",
+      "price": 28.8,
+      "unit": "斤",
+      "stock": 25,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🐟",
+      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "aliases": [
+        "白鲳"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-047",
+      "name": "秋刀鱼",
+      "category": "鱼类",
+      "price": 12.8,
+      "unit": "盒",
+      "stock": 32,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🐟",
+      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "aliases": [
+        "刀鱼"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-048",
+      "name": "龙利鱼柳",
+      "category": "鱼类",
+      "price": 19.8,
+      "unit": "袋",
+      "stock": 39,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🐟",
+      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "aliases": [
+        "龙利鱼"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-049",
+      "name": "巴沙鱼柳",
+      "category": "鱼类",
+      "price": 12.9,
+      "unit": "袋",
+      "stock": 46,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🐟",
+      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "aliases": [
+        "巴沙鱼"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-050",
+      "name": "鳕鱼块",
+      "category": "鱼类",
+      "price": 29.8,
+      "unit": "袋",
+      "stock": 53,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🐟",
+      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "aliases": [
+        "鳕鱼"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-051",
+      "name": "基围虾",
+      "category": "海鲜",
+      "price": 38.8,
+      "unit": "斤",
+      "stock": 60,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🦐",
+      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "aliases": [
+        "活虾"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-052",
+      "name": "白虾仁",
+      "category": "海鲜",
+      "price": 26.8,
+      "unit": "袋",
+      "stock": 67,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🦐",
+      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "aliases": [
+        "虾仁"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-053",
+      "name": "花蛤",
+      "category": "海鲜",
+      "price": 8.9,
+      "unit": "斤",
+      "stock": 74,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🦐",
+      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "aliases": [
+        "蛤蜊"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-054",
+      "name": "蛏子",
+      "category": "海鲜",
+      "price": 16.8,
+      "unit": "斤",
+      "stock": 18,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🦐",
+      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "aliases": [
+        "蛏"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-055",
+      "name": "青口贝",
+      "category": "海鲜",
+      "price": 12.8,
+      "unit": "斤",
+      "stock": 25,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🦐",
+      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "aliases": [
+        "贻贝"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-056",
+      "name": "鲜扇贝",
+      "category": "海鲜",
+      "price": 19.8,
+      "unit": "盒",
+      "stock": 32,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🦐",
+      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "aliases": [
+        "扇贝"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-057",
+      "name": "鱿鱼",
+      "category": "海鲜",
+      "price": 22.8,
+      "unit": "斤",
+      "stock": 39,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🦐",
+      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "aliases": [
+        "鲜鱿鱼"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-058",
+      "name": "墨鱼仔",
+      "category": "海鲜",
+      "price": 24.8,
+      "unit": "盒",
+      "stock": 46,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🦐",
+      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "aliases": [
+        "小墨鱼"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-059",
+      "name": "梭子蟹",
+      "category": "海鲜",
+      "price": 39.8,
+      "unit": "斤",
+      "stock": 53,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🦐",
+      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "aliases": [
+        "海蟹"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-060",
+      "name": "小龙虾",
+      "category": "海鲜",
+      "price": 25.8,
+      "unit": "斤",
+      "stock": 60,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🦐",
+      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "aliases": [
+        "淡水小龙虾"
+      ],
+      "zoneName": "水产区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-061",
+      "name": "猪五花肉",
+      "category": "肉禽",
+      "price": 16.8,
+      "unit": "斤",
+      "stock": 67,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "五花肉"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-062",
+      "name": "猪前腿肉",
+      "category": "肉禽",
+      "price": 13.8,
+      "unit": "斤",
+      "stock": 74,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "前腿肉"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-063",
+      "name": "猪后腿肉",
+      "category": "肉禽",
+      "price": 14.8,
+      "unit": "斤",
+      "stock": 18,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "后腿肉"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-064",
+      "name": "猪肋排",
+      "category": "肉禽",
+      "price": 26.8,
+      "unit": "斤",
+      "stock": 25,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "排骨"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-065",
+      "name": "猪筒骨",
+      "category": "肉禽",
+      "price": 12.8,
+      "unit": "斤",
+      "stock": 32,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "大骨"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-066",
+      "name": "猪肉末",
+      "category": "肉禽",
+      "price": 15.8,
+      "unit": "斤",
+      "stock": 39,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "肉馅"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-067",
+      "name": "牛腩",
+      "category": "肉禽",
+      "price": 39.8,
+      "unit": "斤",
+      "stock": 46,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "炖牛肉"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-068",
+      "name": "牛里脊",
+      "category": "肉禽",
+      "price": 48.8,
+      "unit": "斤",
+      "stock": 53,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "牛柳"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-069",
+      "name": "牛肉片",
+      "category": "肉禽",
+      "price": 29.8,
+      "unit": "盒",
+      "stock": 60,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "肥牛片"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-070",
+      "name": "羊肉卷",
+      "category": "肉禽",
+      "price": 32.8,
+      "unit": "盒",
+      "stock": 67,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "涮羊肉"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-071",
+      "name": "鸡全腿",
+      "category": "肉禽",
+      "price": 9.8,
+      "unit": "斤",
+      "stock": 74,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "鸡腿"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-072",
+      "name": "鸡翅中",
+      "category": "肉禽",
+      "price": 22.8,
+      "unit": "斤",
+      "stock": 18,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "鸡中翅"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-073",
+      "name": "鸡翅根",
+      "category": "肉禽",
+      "price": 11.8,
+      "unit": "斤",
+      "stock": 25,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "翅根"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-074",
+      "name": "鸡琵琶腿",
+      "category": "肉禽",
+      "price": 10.8,
+      "unit": "斤",
+      "stock": 32,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "小鸡腿"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-075",
+      "name": "整只三黄鸡",
+      "category": "肉禽",
+      "price": 28.8,
+      "unit": "个",
+      "stock": 39,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "三黄鸡"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-076",
+      "name": "鸭胸肉",
+      "category": "肉禽",
+      "price": 16.8,
+      "unit": "斤",
+      "stock": 46,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "鸭脯"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-077",
+      "name": "鸭腿",
+      "category": "肉禽",
+      "price": 12.8,
+      "unit": "斤",
+      "stock": 53,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "鲜鸭腿"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-078",
+      "name": "鹌鹑蛋",
+      "category": "肉禽",
+      "price": 12.8,
+      "unit": "盒",
+      "stock": 60,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "鸟蛋"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-079",
+      "name": "咸鸭蛋",
+      "category": "肉禽",
+      "price": 9.9,
+      "unit": "盒",
+      "stock": 67,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "咸蛋"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-080",
+      "name": "培根片",
+      "category": "肉禽",
+      "price": 18.8,
+      "unit": "袋",
+      "stock": 74,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "aliases": [
+        "培根"
+      ],
+      "zoneName": "肉禽区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-081",
+      "name": "低脂纯牛奶",
+      "category": "乳品",
+      "price": 5.5,
+      "unit": "盒",
+      "stock": 18,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "低脂奶"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-082",
+      "name": "脱脂纯牛奶",
+      "category": "乳品",
+      "price": 5.9,
+      "unit": "盒",
+      "stock": 25,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "脱脂奶"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-083",
+      "name": "高钙牛奶",
+      "category": "乳品",
+      "price": 6.2,
+      "unit": "盒",
+      "stock": 32,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "高钙奶"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-084",
+      "name": "有机纯牛奶",
+      "category": "乳品",
+      "price": 7.8,
+      "unit": "盒",
+      "stock": 39,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "有机奶"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-085",
+      "name": "儿童纯牛奶",
+      "category": "乳品",
+      "price": 4.8,
+      "unit": "盒",
+      "stock": 46,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "儿童奶"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-086",
+      "name": "鲜牛奶",
+      "category": "乳品",
+      "price": 12.8,
+      "unit": "盒",
+      "stock": 53,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "巴氏奶"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-087",
+      "name": "全脂奶粉",
+      "category": "乳品",
+      "price": 39.8,
+      "unit": "袋",
+      "stock": 60,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "奶粉"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-088",
+      "name": "脱脂奶粉",
+      "category": "乳品",
+      "price": 42.8,
+      "unit": "袋",
+      "stock": 67,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "脱脂乳粉"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-089",
+      "name": "草莓酸奶",
+      "category": "乳品",
+      "price": 6.5,
+      "unit": "杯",
+      "stock": 74,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "草莓味酸奶"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-090",
+      "name": "蓝莓酸奶",
+      "category": "乳品",
+      "price": 6.8,
+      "unit": "杯",
+      "stock": 18,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "蓝莓味酸奶"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-091",
+      "name": "黄桃酸奶",
+      "category": "乳品",
+      "price": 6.5,
+      "unit": "杯",
+      "stock": 25,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "黄桃味酸奶"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-092",
+      "name": "希腊式酸奶",
+      "category": "乳品",
+      "price": 9.8,
+      "unit": "杯",
+      "stock": 32,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "浓酸奶"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-093",
+      "name": "无糖酸奶",
+      "category": "乳品",
+      "price": 7.2,
+      "unit": "杯",
+      "stock": 39,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "原味无糖酸奶"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-094",
+      "name": "饮用型酸奶",
+      "category": "乳品",
+      "price": 5.8,
+      "unit": "盒",
+      "stock": 46,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "风味酸乳"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-095",
+      "name": "切达芝士片",
+      "category": "乳品",
+      "price": 15.8,
+      "unit": "盒",
+      "stock": 53,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "芝士片"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-096",
+      "name": "马苏里拉奶酪",
+      "category": "乳品",
+      "price": 22.8,
+      "unit": "袋",
+      "stock": 60,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "马苏里拉"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-097",
+      "name": "奶油奶酪",
+      "category": "乳品",
+      "price": 19.8,
+      "unit": "盒",
+      "stock": 67,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "奶油芝士"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-098",
+      "name": "无盐黄油",
+      "category": "乳品",
+      "price": 18.8,
+      "unit": "盒",
+      "stock": 74,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "黄油"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-099",
+      "name": "淡奶油",
+      "category": "乳品",
+      "price": 16.8,
+      "unit": "盒",
+      "stock": 18,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "稀奶油"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-100",
+      "name": "奶酪棒",
+      "category": "乳品",
+      "price": 18.8,
+      "unit": "袋",
+      "stock": 25,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "aliases": [
+        "芝士棒"
+      ],
+      "zoneName": "乳品区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-101",
+      "name": "法棍面包",
+      "category": "烘焙",
+      "price": 6.0,
+      "unit": "个",
+      "stock": 32,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "法棍"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-102",
+      "name": "蓝莓马芬",
+      "category": "烘焙",
+      "price": 5.5,
+      "unit": "个",
+      "stock": 39,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "麦芬"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-103",
+      "name": "原味贝果",
+      "category": "烘焙",
+      "price": 7.8,
+      "unit": "个",
+      "stock": 46,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "贝果"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-104",
+      "name": "芝麻贝果",
+      "category": "烘焙",
+      "price": 8.5,
+      "unit": "个",
+      "stock": 53,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "芝麻面包圈"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-105",
+      "name": "奶香吐司",
+      "category": "烘焙",
+      "price": 10.8,
+      "unit": "袋",
+      "stock": 60,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "白吐司"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-106",
+      "name": "红豆吐司",
+      "category": "烘焙",
+      "price": 13.8,
+      "unit": "袋",
+      "stock": 67,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "豆沙吐司"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-107",
+      "name": "葡萄干吐司",
+      "category": "烘焙",
+      "price": 13.8,
+      "unit": "袋",
+      "stock": 74,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "葡萄吐司"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-108",
+      "name": "蒜香面包",
+      "category": "烘焙",
+      "price": 6.8,
+      "unit": "个",
+      "stock": 18,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "蒜蓉面包"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-109",
+      "name": "芝士面包",
+      "category": "烘焙",
+      "price": 7.8,
+      "unit": "个",
+      "stock": 25,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "奶酪面包"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-110",
+      "name": "椰蓉面包",
+      "category": "烘焙",
+      "price": 6.5,
+      "unit": "个",
+      "stock": 32,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "椰丝面包"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-111",
+      "name": "肉松面包",
+      "category": "烘焙",
+      "price": 7.5,
+      "unit": "个",
+      "stock": 39,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "肉松包"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-112",
+      "name": "红豆面包",
+      "category": "烘焙",
+      "price": 5.8,
+      "unit": "个",
+      "stock": 46,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "豆沙包"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-113",
+      "name": "巧克力可颂",
+      "category": "烘焙",
+      "price": 9.8,
+      "unit": "个",
+      "stock": 53,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "巧克力牛角包"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-114",
+      "name": "原味蛋挞",
+      "category": "烘焙",
+      "price": 4.5,
+      "unit": "个",
+      "stock": 60,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "蛋挞"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-115",
+      "name": "葡式蛋挞",
+      "category": "烘焙",
+      "price": 5.5,
+      "unit": "个",
+      "stock": 67,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "葡挞"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-116",
+      "name": "蜂蜜小蛋糕",
+      "category": "烘焙",
+      "price": 12.8,
+      "unit": "盒",
+      "stock": 74,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "小蛋糕"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-117",
+      "name": "海绵蛋糕",
+      "category": "烘焙",
+      "price": 15.8,
+      "unit": "盒",
+      "stock": 18,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "戚风蛋糕"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-118",
+      "name": "黄油曲奇",
+      "category": "烘焙",
+      "price": 16.8,
+      "unit": "袋",
+      "stock": 25,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "曲奇饼干"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-119",
+      "name": "苏打饼干",
+      "category": "烘焙",
+      "price": 8.8,
+      "unit": "袋",
+      "stock": 32,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "咸饼干"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
+    },
+    {
+      "id": "basic-120",
+      "name": "全麦餐包",
+      "category": "烘焙",
+      "price": 9.8,
+      "unit": "袋",
+      "stock": 39,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "烘焙日常陈列，按个或包装选购",
+      "aliases": [
+        "餐包"
+      ],
+      "zoneName": "烘焙区",
+      "seedVersion": 2
     }
   ],
   "zones": [
@@ -401,7 +2441,16 @@
       "y": 42,
       "width": 166,
       "height": 106,
-      "node": "vegetables"
+      "node": "vegetables",
+      "kind": "shelf_rows",
+      "detail": {
+        "width": 480,
+        "height": 300,
+        "entrance": {
+          "x": 240,
+          "y": 280
+        }
+      }
     },
     {
       "id": "seafood",
@@ -413,7 +2462,16 @@
       "y": 42,
       "width": 166,
       "height": 106,
-      "node": "seafood"
+      "node": "seafood",
+      "kind": "wall_cold",
+      "detail": {
+        "width": 480,
+        "height": 300,
+        "entrance": {
+          "x": 240,
+          "y": 280
+        }
+      }
     },
     {
       "id": "fruits",
@@ -425,7 +2483,16 @@
       "y": 42,
       "width": 166,
       "height": 106,
-      "node": "fruits"
+      "node": "fruits",
+      "kind": "center_island",
+      "detail": {
+        "width": 480,
+        "height": 300,
+        "entrance": {
+          "x": 240,
+          "y": 280
+        }
+      }
     },
     {
       "id": "meat",
@@ -437,7 +2504,16 @@
       "y": 236,
       "width": 166,
       "height": 100,
-      "node": "meat"
+      "node": "meat",
+      "kind": "block",
+      "detail": {
+        "width": 480,
+        "height": 300,
+        "entrance": {
+          "x": 240,
+          "y": 20
+        }
+      }
     },
     {
       "id": "dairy",
@@ -449,7 +2525,16 @@
       "y": 236,
       "width": 166,
       "height": 100,
-      "node": "dairy"
+      "node": "dairy",
+      "kind": "wall_cold",
+      "detail": {
+        "width": 480,
+        "height": 300,
+        "entrance": {
+          "x": 240,
+          "y": 280
+        }
+      }
     },
     {
       "id": "bakery",
@@ -461,7 +2546,16 @@
       "y": 236,
       "width": 166,
       "height": 100,
-      "node": "bakery"
+      "node": "bakery",
+      "kind": "shelf_rows",
+      "detail": {
+        "width": 480,
+        "height": 300,
+        "entrance": {
+          "x": 240,
+          "y": 20
+        }
+      }
     }
   ],
   "nodes": {
@@ -603,5 +2697,325 @@
       "bottomRight",
       "checkout"
     ]
+  ],
+  "shelves": [
+    {
+      "id": "shelf-v02",
+      "zone_id": "vegetable-zone",
+      "code": "V-02",
+      "map_x": 145,
+      "map_y": 140,
+      "width": 130,
+      "height": 100,
+      "approach_x": 145,
+      "approach_y": 220,
+      "name": "根茎瓜果架",
+      "sections": [
+        {
+          "id": "A",
+          "name": "根茎",
+          "keywords": [
+            "土豆",
+            "胡萝卜",
+            "白萝卜",
+            "莲藕"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "瓜果",
+          "keywords": [
+            "黄瓜",
+            "番茄",
+            "茄子",
+            "冬瓜",
+            "南瓜"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "菌菇花菜",
+          "keywords": [
+            "香菇",
+            "西兰花",
+            "花菜"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shelf-v03",
+      "zone_id": "vegetable-zone",
+      "code": "V-03",
+      "map_x": 335,
+      "map_y": 140,
+      "width": 130,
+      "height": 100,
+      "approach_x": 335,
+      "approach_y": 220,
+      "name": "绿叶菜陈列架",
+      "sections": [
+        {
+          "id": "A",
+          "name": "日常叶菜",
+          "keywords": [
+            "上海青",
+            "生菜",
+            "小油菜",
+            "油菜心"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "时令叶菜",
+          "keywords": [
+            "菠菜",
+            "茼蒿",
+            "空心菜",
+            "苋菜",
+            "芥菜",
+            "菜心",
+            "芥蓝",
+            "油麦菜"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "芽苗香辛",
+          "keywords": [
+            "豆苗",
+            "韭菜",
+            "西洋菜"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shelf-f01",
+      "zone_id": "fruit-zone",
+      "code": "F-01",
+      "map_x": 240,
+      "map_y": 140,
+      "width": 150,
+      "height": 110,
+      "approach_x": 240,
+      "approach_y": 225,
+      "name": "鲜果圆台",
+      "sections": [
+        {
+          "id": "A",
+          "name": "苹果梨柑橘",
+          "keywords": [
+            "苹果",
+            "梨",
+            "橙",
+            "沃柑",
+            "柠檬"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "瓜果葡萄",
+          "keywords": [
+            "香蕉",
+            "西瓜",
+            "哈密瓜",
+            "葡萄",
+            "青提",
+            "芒果",
+            "台芒",
+            "火龙果",
+            "蜜桃",
+            "李子"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "莓果精品",
+          "keywords": [
+            "草莓",
+            "蓝莓",
+            "猕猴桃",
+            "山竹",
+            "荔枝",
+            "桂圆",
+            "西梅",
+            "圣女果"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shelf-a01",
+      "zone_id": "aquatic-zone",
+      "code": "A-01",
+      "map_x": 240,
+      "map_y": 80,
+      "width": 350,
+      "height": 70,
+      "approach_x": 240,
+      "approach_y": 150,
+      "name": "水产冷鲜柜",
+      "sections": [
+        {
+          "id": "A",
+          "name": "鲜鱼",
+          "keywords": [
+            "鱼",
+            "鲳"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "虾与软体",
+          "keywords": [
+            "虾",
+            "虾仁",
+            "鱿鱼",
+            "墨鱼"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "贝蟹",
+          "keywords": [
+            "花蛤",
+            "蛏",
+            "青口",
+            "扇贝",
+            "梭子蟹"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shelf-meat01",
+      "zone_id": "meat-zone",
+      "code": "MEAT-01",
+      "map_x": 240,
+      "map_y": 150,
+      "width": 330,
+      "height": 90,
+      "approach_x": 240,
+      "approach_y": 75,
+      "name": "肉禽冷鲜台",
+      "sections": [
+        {
+          "id": "A",
+          "name": "猪牛羊肉",
+          "keywords": [
+            "猪",
+            "牛",
+            "羊",
+            "培根"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "鸡鸭禽肉",
+          "keywords": [
+            "鸡胸肉",
+            "鸡全腿",
+            "鸡翅",
+            "鸡琵琶腿",
+            "三黄鸡",
+            "鸭胸肉",
+            "鸭腿"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "禽蛋",
+          "keywords": [
+            "鸡蛋",
+            "鹌鹑蛋",
+            "咸鸭蛋"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shelf-dairy01",
+      "zone_id": "dairy-zone",
+      "code": "DAIRY-01",
+      "map_x": 240,
+      "map_y": 80,
+      "width": 350,
+      "height": 70,
+      "approach_x": 240,
+      "approach_y": 150,
+      "name": "乳品冷藏柜",
+      "sections": [
+        {
+          "id": "A",
+          "name": "牛奶奶粉",
+          "keywords": [
+            "牛奶",
+            "奶粉",
+            "乳粉"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "酸奶",
+          "keywords": [
+            "酸奶",
+            "酸乳"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "奶酪黄油",
+          "keywords": [
+            "芝士",
+            "奶酪",
+            "黄油",
+            "奶油"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shelf-bakery01",
+      "zone_id": "bakery-zone",
+      "code": "BAKERY-01",
+      "map_x": 240,
+      "map_y": 150,
+      "width": 310,
+      "height": 90,
+      "approach_x": 240,
+      "approach_y": 75,
+      "name": "烘焙陈列架",
+      "sections": [
+        {
+          "id": "A",
+          "name": "吐司餐包",
+          "keywords": [
+            "吐司",
+            "餐包"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "面包可颂",
+          "keywords": [
+            "面包",
+            "贝果",
+            "可颂"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "糕点饼干",
+          "keywords": [
+            "马芬",
+            "蛋挞",
+            "蛋糕",
+            "曲奇",
+            "饼干"
+          ]
+        }
+      ]
+    }
   ]
 }

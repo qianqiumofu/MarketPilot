@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import type { Product, PlacementSuggestion, PriceSuggestion, VisionResult, Zone } from "@marketpilot/contracts";
 import { api, json } from "./api";
+import SystemSettings from "./SystemSettings";
 
 type Category = {id:string; name:string};
 type Shelf = {id:string; zone_id:string; code:string};
@@ -75,5 +76,6 @@ export default function App() {
     <aside><section className="card"><h2>建议价格</h2><p>填写可用来源；已有商品可直接使用历史价。缺少行情不影响计算。</p><div className="pricing-fields"><label>进货价<input type="number" min="0" step="0.01" value={purchase} onChange={e=>setPurchase(e.target.value)}/></label><label>市场参考价（可选）<input type="number" min="0" step="0.01" value={market} onChange={e=>setMarket(e.target.value)}/></label><label>历史均价（可选，留空自动查）<input type="number" min="0" step="0.01" value={history} onChange={e=>setHistory(e.target.value)}/></label><button type="button" disabled={busy} onClick={price}>计算并采用建议价</button></div>{suggestion&&<div className="price-result"><strong>¥{suggestion.suggested_price.toFixed(2)}</strong><p>{suggestion.explanation}</p><small>{Object.entries(suggestion.weights).map(([k,v])=>`${({history:"历史",purchase:"进货",market:"行情"} as Record<string,string>)[k]} ${Math.round(v*100)}%`).join(" · ")}</small></div>}</section>
     <section className="card"><h2>价格历史</h2>{records.length?<ul className="history">{records.slice(-6).reverse().map((r,i)=><li key={i}><strong>¥{r.price.toFixed(2)}</strong><span>{new Date(r.recorded_at).toLocaleString("zh-CN")}</span></li>)}</ul>:<p>商品保存后显示价格记录。</p>}</section></aside></div>
     <section className="card"><div className="section-title"><h2>商品与库存</h2><button type="button" className="secondary" onClick={()=>refresh().catch(e=>notify(String(e),true))}>刷新列表</button></div><label className="search">搜索商品<input placeholder="输入商品名" value={filter} onChange={e=>setFilter(e.target.value)}/></label><div className="table-wrap"><table><thead><tr><th>商品</th><th>类别</th><th>价格</th><th>库存</th><th>货架</th><th>操作</th></tr></thead><tbody>{products.filter(p=>p.name.includes(filter)).map(p=><tr key={p.id}><td><strong>{p.name}</strong><small>{p.id}</small></td><td>{categoryName(p.category_id)}</td><td>¥{p.current_price.toFixed(2)} / {p.unit.replace("元/","")}</td><td><span className={p.stock?"stock":"sold-out"}>{p.stock?`有货 ${p.stock}`:"缺货"}</span></td><td>{shelves.find(s=>s.id===p.shelf_id)?.code||p.shelf_id}</td><td><button type="button" className="secondary" disabled={busy} onClick={()=>edit(p).catch(e=>notify(String(e),true))} aria-label={`编辑${p.name}`}>编辑</button></td></tr>)}</tbody></table></div></section>
+    <SystemSettings />
   </main>;
 }

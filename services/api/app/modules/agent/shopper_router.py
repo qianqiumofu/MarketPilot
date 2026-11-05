@@ -1,7 +1,8 @@
 """Presentation adapters. All business logic stays in the shared services."""
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
-from .service import Filters, guide, matching, product_view
+from .service import Filters, matching, product_view
+from .model_guide import model_guide
 from ..navigation.service import config, route
 
 router = APIRouter(prefix='/shopper', tags=['integrated shopper'])
@@ -14,9 +15,9 @@ class ShopperChat(BaseModel):
 
 @router.get('/config')
 def get_config():
-    from ...config import get_settings
+    from ..settings.service import effective_settings
     result = config()
-    settings = get_settings()
+    settings = effective_settings()
     result['visionMode'] = 'mock' if settings.mock_ai else 'api'
     result['aiConfigured'] = not settings.mock_ai and bool(settings.vision_base_url and settings.vision_api_key and settings.vision_model)
     return result
@@ -33,8 +34,8 @@ def products(category: str | None = None, query: str | None = None,
 
 
 @router.post('/chat')
-def chat(payload: ShopperChat):
-    return guide(payload.message, payload.filters.model_dump(exclude_none=True))
+async def chat(payload: ShopperChat):
+    return await model_guide(payload.message, payload.filters.model_dump(exclude_none=True))
 
 
 def checked_route(start, targets):
@@ -52,3 +53,12 @@ def single_route(zone: str, start: str = Query('entrance', alias='from')):
 @router.get('/route-multi')
 def multi_route(zones: str, start: str = Query('entrance', alias='from')):
     return checked_route(start, [z.strip() for z in zones.split(',') if z.strip()])
+
+
+@router.get('/zone-detail', summary='查看区域货架、实时商品分布及入口到目标货架的路线')
+def zone_detail(zone: str, shelves: str = Query('', max_length=500), product: str | None = Query(None,max_length=100)):
+    from ..navigation.zone_detail import details
+    try:
+        return details(zone, [sid.strip() for sid in shelves.split(',') if sid.strip()], product)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error))
