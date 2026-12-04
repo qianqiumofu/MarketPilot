@@ -11,6 +11,7 @@
     "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    "paths": {"@marketpilot/contracts": ["./packages/contracts/src/index.ts"]},
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,

@@ -3,45 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17654e">
-  <meta name="description" content="鲜逛超市导购：告诉我们你想买什么，找到合适的商品，再跟着地图轻松逛店。">
+  <meta name="theme-color" content="#175fa8">
+  <meta name="description" content="鲜逛超市商品查询和门店地图。">
   <title>鲜逛 FreshWalk · 你的随身导购</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2317654e'/%3E%3Cpath d='M17 39C13 18 35 14 48 17c1 22-15 30-31 22Z' fill='%23d9ee9c'/%3E%3Cpath d='m17 47 24-22' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23175fa8'/%3E%3Cpath d='M17 39C13 18 35 14 48 17c1 22-15 30-31 22Z' fill='%23cde6ff'/%3E%3Cpath d='m17 47 24-22' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
 
   <script type="module" src="/src/freshwalk.js"></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="/" aria-label="鲜逛首页">
-      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 20C5 8 19 6 26 8c1 13-8 18-18 12Z" fill="#d9ee9c"/><path d="m7 27 15-16" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 20C5 8 19 6 26 8c1 13-8 18-18 12Z" fill="#cde6ff"/><path d="m7 27 15-16" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></span>
       <span class="brand-name">鲜逛 <span>FreshWalk</span></span>
     </a>
-    <nav class="header-nav" aria-label="主要导航"><a class="active" href="#guide">智能导购</a><a href="#map-section">门店地图</a></nav>
-    <div class="header-actions"><span class="store-badge"><span class="status-dot"></span>鲜逛生活超市 <span class="demo-label">演示店</span></span><button class="list-button" id="list-button" aria-label="打开购物清单" title="购物清单">🧺<span class="list-count" id="list-count" hidden>0</span></button><button class="icon-button" id="help-button" aria-label="查看使用指南" title="使用指南">?</button></div>
+    <nav class="header-nav" aria-label="主要导航"><a class="active" href="#guide">导购</a><a href="#map-section">门店地图</a></nav>
+    <div class="header-actions"><a class="workbench-link" href="/admin/">超市工作台</a><span class="store-badge"><span class="status-dot"></span>鲜逛生活超市 <span class="demo-label">演示店</span></span><button class="list-button" id="list-button" aria-label="打开购物清单" title="购物清单">🧺<span class="list-count" id="list-count" hidden>0</span></button><button class="icon-button" id="help-button" aria-label="查看使用指南" title="使用指南">?</button></div>
   </header>
 
   <main id="guide">
     <section class="welcome" aria-labelledby="welcome-title">
-      <div><div class="eyebrow"><span></span> 一点新鲜，一路好逛</div><h1 id="welcome-title">今天想买点<span>什么？</span></h1><p>说出你的需求，或上传一张图片。找到心仪的商品，跟着路线轻松逛店。</p></div>
-      <div class="welcome-note"><span class="note-icon">✳</span><div><strong>你的随身导购</strong><span>挑得合适，也找得到</span></div><svg viewBox="0 0 62 34" aria-hidden="true"><path d="M3 20c18-20 13 19 32 3S47 9 57 9" fill="none" stroke="#17654e" stroke-width="2" stroke-dasharray="4 4"/><circle cx="57" cy="9" r="4" fill="#17654e"/></svg></div>
+      <div><div class="eyebrow"><span></span> 一点新鲜，一路好逛</div><h1 id="welcome-title">今天想买点<span>什么？</span></h1><p>输入商品名，或上传照片查找商品。</p></div>
     </section>
     <div class="service-alert" id="service-alert" role="alert" hidden></div>
     <div class="workspace">
       <aside class="assistant-panel panel" aria-labelledby="assistant-title">
-        <div class="assistant-header"><div class="assistant-avatar">✳</div><div><h2 id="assistant-title">小鲜导购</h2><p><span class="status-dot"></span><span id="assistant-mode">正在准备商品信息</span></p></div><button id="reset-chat" class="icon-button" title="新对话" aria-label="开始新对话"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div>
+        <div class="assistant-header"><div class="assistant-avatar">✳</div><div><h2 id="assistant-title">小鲜导购</h2><p><span class="status-dot"></span><span id="assistant-mode">正在加载商品</span></p></div><button id="reset-chat" class="icon-button" title="新对话" aria-label="开始新对话"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div>
         <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="导购对话"></div>
-        <div class="chat-suggestions"><p>试试这样问</p><div><button data-prompt="推荐三种每斤 3～8 元的绿叶蔬菜">🥬 3～8 元的绿叶蔬菜</button><button data-prompt="推荐每斤 20 元以内的鱼类">🐟 20 元以内的鱼</button><button data-prompt="推荐便宜的水果">🍊 实惠的当季水果</button></div></div>
+        <div class="chat-suggestions"><p>试试这样问</p><div><button data-prompt="推荐三种每斤 3～8 元的绿叶蔬菜">🥬 3～8 元的绿叶蔬菜</button><button data-prompt="推荐每斤 20 元以内的鱼类">🐟 20 元以内的鱼</button><button data-prompt="推荐便宜的水果">🍊 便宜的水果</button></div></div>
         <div class="composer-wrap">
           <button id="upload-button" class="upload-button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg><span>拍图找商品</span><span class="upload-hint">JPG / PNG / WebP</span></button>
           <input type="file" id="image-input" accept="image/jpeg,image/png,image/webp" hidden>
-          <form id="chat-form"><label class="sr-only" for="chat-input">输入商品需求</label><textarea id="chat-input" rows="2" maxlength="1500" placeholder="想买什么？也可以告诉我价格范围…"></textarea><div class="composer-bottom"><span>Enter 发送 · Shift + Enter 换行</span><button class="send-button" id="send-button" type="submit" disabled aria-label="发送需求"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-5 14-3-6-6-1Zm6 1 8-8"/></svg></button></div></form>
+          <div class="voice-tools"><button type="button" id="voice-button" class="voice-button" aria-label="语音输入" aria-pressed="false">🎙 语音输入</button><span id="voice-status" role="status">语音识别后可编辑，确认后发送</span></div><form id="chat-form"><label class="sr-only" for="chat-input">输入商品需求</label><textarea id="chat-input" rows="2" maxlength="1500" placeholder="想买什么？也可以告诉我价格范围…"></textarea><div class="composer-bottom"><span>Enter 发送 · Shift + Enter 换行</span><button class="send-button" id="send-button" type="submit" disabled aria-label="发送需求"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-5 14-3-6-6-1Zm6 1 8-8"/></svg></button></div></form>
           <p class="demo-note">门店商品与库存 · <span id="image-mode-note">图片识别后确认</span></p>
         </div>
       </aside>
 
       <div class="browse-column">
         <section class="products-section panel" aria-labelledby="products-title">
-          <div class="section-heading"><div><div class="eyebrow">FRESH FINDS</div><h2 id="products-title">为你挑选的新鲜</h2></div><span class="result-count" id="result-count">正在加载</span></div>
+          <div class="section-heading"><div><h2 id="products-title">商品列表</h2></div><span class="result-count" id="result-count">正在加载</span></div>
           <div class="category-tabs" role="group" aria-label="商品类别"><button class="selected" data-category="">全部商品</button><button data-category="绿叶蔬菜">🥬 绿叶蔬菜</button><button data-category="鱼类">🐟 鱼类</button><button data-category="水果">🍊 水果</button><button data-category="肉禽">🥩 肉禽</button><button data-category="乳品">🥛 乳品</button><button data-category="烘焙">🍞 烘焙</button></div>
           <form class="filter-bar" id="filter-form">
             <div class="price-filter">
@@ -67,26 +66,26 @@
             <label class="sort-label"><span class="sr-only">商品排序</span><select id="sort-select"><option value="recommended">默认推荐</option><option value="price-asc">价格从低到高</option><option value="price-desc">价格从高到低</option></select></label>
           </form>
           <div class="active-filters" id="active-filters" hidden></div>
-          <div id="product-grid" class="product-grid" aria-live="polite"><div class="loading-state">正在为你准备新鲜好物…</div></div>
+          <div id="product-grid" class="product-grid" aria-live="polite"><div class="loading-state">正在加载商品…</div></div>
           <button id="show-more" class="show-more" hidden>查看更多商品 <span>↓</span></button>
         </section>
 
         <section class="map-section panel" id="map-section" aria-labelledby="map-title">
-          <div class="section-heading"><div><div class="eyebrow">FIND YOUR WAY</div><h2 id="map-title">好物就在不远处</h2></div><span class="map-caption">门店平面示意图</span></div>
+          <div class="section-heading"><div><h2 id="map-title">门店地图</h2></div><span class="map-caption">门店平面示意图</span></div>
           <div class="map-toolbar"><label for="location-select"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>我现在在</label><select id="location-select" aria-label="选择当前位置"><option value="entrance">门店入口</option></select><span>选择位置，规划路线</span></div>
-          <div class="map-layout"><div class="map-canvas"><div class="overview-map-tools"><span>点击分区进入货架图</span><div class="map-zoom-controls"><button type="button" data-overview-zoom="out" aria-label="缩小门店地图" disabled>−</button><span data-overview-scale>100%</span><button type="button" data-overview-zoom="in" aria-label="放大门店地图">＋</button><button type="button" data-overview-zoom="reset">复位</button></div></div><div class="overview-map-viewport"><svg id="store-map" viewBox="0 0 720 446" role="group" aria-labelledby="svg-map-title svg-map-description"><title id="svg-map-title">超市商品区地图</title><desc id="svg-map-description">选择商品或区域后显示沿通道行走的路线。地图上方为北。</desc></svg></div><div class="map-legend"><span><i class="legend-dot current"></i>所选位置</span><span><i class="legend-line"></i>推荐路线</span><span><i class="legend-dot destination"></i>目的地</span></div></div><div id="route-panel" class="route-panel" aria-live="polite"></div></div>
+          <div class="map-layout"><div class="map-canvas"><div class="map-recommendation-tools"><div><strong>逛逛发现</strong><span id="map-recommendation-status" role="status" aria-live="polite">随机挑选各区有货商品</span></div><div><button type="button" id="refresh-map-recommendations">换一批 ↻</button><button type="button" id="toggle-map-recommendations" aria-pressed="true">隐藏气泡</button></div></div><div class="overview-map-tools"><span>点击分区进入货架图</span><div class="map-zoom-controls"><button type="button" data-overview-zoom="out" aria-label="缩小门店地图" disabled>−</button><span data-overview-scale>100%</span><button type="button" data-overview-zoom="in" aria-label="放大门店地图">＋</button><button type="button" data-overview-zoom="reset">复位</button></div></div><div class="overview-map-viewport"><svg id="store-map" viewBox="0 0 720 446" role="group" aria-labelledby="svg-map-title svg-map-description"><title id="svg-map-title">超市商品区地图</title><desc id="svg-map-description">选择商品或区域后显示沿通道行走的路线。地图上方为北。</desc></svg></div><div class="map-legend"><span><i class="legend-dot current"></i>所选位置</span><span><i class="legend-line"></i>推荐路线</span><span><i class="legend-dot destination"></i>目的地</span></div></div><div id="route-panel" class="route-panel" aria-live="polite"></div></div>
           <section id="zone-detail" class="zone-detail" aria-label="区域货架详情" hidden></section>
           <p class="map-footnote">点击商品区查看货架分布；商品导航可继续查看入口到目标货架的指引。路线和距离基于演示地图估算。</p>
         </section>
-        <footer class="page-footer"><span>FreshWalk · 让每一次购物，都轻松一点。</span><span>商品数据仅供项目演示</span></footer>
+        <footer class="page-footer"><span>商品数据与配图仅供演示 · 部分配图由AI生成</span></footer>
       </div>
     </div>
   </main>
 
-  <dialog id="image-dialog" aria-labelledby="image-dialog-title"><div class="dialog-header"><div><div class="eyebrow">PHOTO SEARCH</div><h2 id="image-dialog-title">用图片找一找</h2></div><button class="icon-button" data-close="image-dialog" aria-label="关闭图片找商品">×</button></div><div class="image-search-body"><div class="image-preview-wrap"><img id="image-preview" alt="上传的商品图片预览"></div><div class="image-confirm"><p id="recognition-status" role="status"></p><div id="recognition-candidates"></div><div class="manual-confirm"><label for="image-product-select">手动选择图片中的商品</label><select id="image-product-select"><option value="">请选择商品</option></select><span class="or-line">或直接前往商品区</span><label class="sr-only" for="image-zone-select">选择图片对应的商品区</label><select id="image-zone-select"><option value="">请选择商品区</option></select><button id="confirm-image" class="primary-button" disabled>确认并查看路线 <span>↗</span></button><p class="small-muted">确认后，商品价格与位置以门店商品数据为准。</p></div></div></div></dialog>
-  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-header"><div><div class="eyebrow">A LITTLE HELP</div><h2 id="help-title">三步，找到你的新鲜</h2></div><button class="icon-button" data-close="help-dialog" aria-label="关闭使用指南">×</button></div><ol class="help-steps"><li><span>01</span><div><strong>告诉小鲜你想买什么</strong><p>输入商品名称、类别或单价范围，例如“推荐三种每斤 3～8 元的绿叶蔬菜”。支持继续问“有没有更便宜的”。</p></div></li><li><span>02</span><div><strong>挑选合适的商品</strong><p>查看价格和计价单位，也可以上传商品照片。未接入识别服务时，请手动选择图片中的商品或区域。</p></div></li><li><span>03</span><div><strong>跟着地图轻松找到</strong><p>选择当前位置，点击商品上的“带我去”。路线会沿通道带你到商品区，位置由你手动选择。</p></div></li></ol><div class="help-notice">这是小项目演示版。商品、库存、门店布局均为模拟数据；当前不提供实时室内定位。</div></dialog>
-  <dialog id="product-dialog" aria-labelledby="product-dialog-title"><div class="dialog-header"><div><div class="eyebrow">PRODUCT DETAIL</div><h2 id="product-dialog-title">商品详情</h2></div><button class="icon-button" data-close="product-dialog" aria-label="关闭商品详情">×</button></div><div class="product-detail"><div class="detail-art"><span id="detail-icon" class="product-emoji">🥬</span></div><div class="detail-body"><h3 id="detail-name">菠菜</h3><p class="detail-meta"><span id="detail-zone">蔬菜区</span> · <span id="detail-category">绿叶蔬菜</span></p><p class="detail-price" id="detail-price">¥0.00</p><p class="detail-stock" id="detail-stock">有货</p><p class="detail-desc" id="detail-desc"></p><div class="detail-actions"><button class="go-button" id="detail-go" type="button">带我去 <span>↗</span></button><button class="list-add" id="detail-add" type="button">加入清单</button></div></div></div></dialog>
-  <dialog id="list-dialog" aria-labelledby="list-dialog-title"><div class="dialog-header"><div><div class="eyebrow">SHOPPING LIST</div><h2 id="list-dialog-title">购物清单</h2></div><button class="icon-button" data-close="list-dialog" aria-label="关闭购物清单">×</button></div><div class="list-body"><p class="list-empty" id="list-empty">清单还是空的，点击商品卡片上的 🧺 加入想买的商品。</p><ul class="list-items" id="list-items"></ul><div class="list-footer"><span id="list-total">共 0 种商品</span><button class="link-button" id="clear-list" type="button">清空</button></div><button class="primary-button" id="plan-list" type="button" disabled>一键规划清单路线 <span>↗</span></button></div></dialog>
+  <dialog id="image-dialog" aria-labelledby="image-dialog-title"><div class="dialog-header"><div><h2 id="image-dialog-title">图片找商品</h2></div><button class="icon-button" data-close="image-dialog" aria-label="关闭图片找商品">×</button></div><div class="image-search-body"><div class="image-preview-wrap"><img id="image-preview" alt="上传的商品图片预览"></div><div class="image-confirm"><p id="recognition-status" role="status"></p><div id="recognition-candidates"></div><div class="manual-confirm"><label for="image-product-select">手动选择图片中的商品</label><select id="image-product-select"><option value="">请选择商品</option></select><span class="or-line">或直接前往商品区</span><label class="sr-only" for="image-zone-select">选择图片对应的商品区</label><select id="image-zone-select"><option value="">请选择商品区</option></select><button id="confirm-image" class="primary-button" disabled>确认并查看路线 <span>↗</span></button><p class="small-muted">确认后，商品价格与位置以门店商品数据为准。</p></div></div></div></dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-header"><div><h2 id="help-title">使用指南</h2></div><button class="icon-button" data-close="help-dialog" aria-label="关闭使用指南">×</button></div><ol class="help-steps"><li><span>01</span><div><strong>告诉小鲜你想买什么</strong><p>输入或点击麦克风说出商品名称、类别或单价范围，例如“推荐三种每斤 3～8 元的绿叶蔬菜”。支持继续问“有没有更便宜的”。</p></div></li><li><span>02</span><div><strong>挑选合适的商品</strong><p>查看价格和计价单位，也可以上传商品照片。未接入识别服务时，请手动选择图片中的商品或区域。</p></div></li><li><span>03</span><div><strong>查看取货路线</strong><p>选择当前位置，点击商品上的“带我去”。路线会沿通道带你到商品区，位置由你手动选择。</p></div></li></ol><div class="help-notice">商品、库存和布局为演示数据。请手动选择当前位置。</div></dialog>
+  <dialog id="product-dialog" aria-labelledby="product-dialog-title"><div class="dialog-header"><div><h2 id="product-dialog-title">商品详情</h2></div><button class="icon-button" data-close="product-dialog" aria-label="关闭商品详情">×</button></div><div class="product-detail"><div class="detail-art"><span id="detail-icon" class="product-emoji">🥬</span><img id="detail-photo" alt="商品照片" hidden><div id="detail-atlas"></div></div><div class="detail-body"><h3 id="detail-name">菠菜</h3><p class="detail-meta"><span id="detail-zone">蔬菜区</span> · <span id="detail-category">绿叶蔬菜</span></p><p class="detail-price" id="detail-price">¥0.00</p><p class="detail-stock" id="detail-stock">有货</p><p class="detail-desc" id="detail-desc"></p><div class="detail-actions"><button class="go-button" id="detail-go" type="button">带我去 <span>↗</span></button><button class="list-add" id="detail-add" type="button">加入清单</button></div></div></div></dialog>
+  <dialog id="list-dialog" aria-labelledby="list-dialog-title"><div class="dialog-header"><div><h2 id="list-dialog-title">购物清单</h2></div><button class="icon-button" data-close="list-dialog" aria-label="关闭购物清单">×</button></div><div class="list-body"><p class="list-empty" id="list-empty">清单还是空的，点击商品卡片上的 🧺 加入想买的商品。</p><ul class="list-items" id="list-items"></ul><div class="list-footer"><span id="list-total">共 0 种商品</span><button class="link-button" id="clear-list" type="button">清空</button></div><button class="primary-button" id="plan-list" type="button" disabled>规划清单路线 <span>↗</span></button></div></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
 </body>
 </html>

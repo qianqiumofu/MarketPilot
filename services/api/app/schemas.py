@@ -8,7 +8,7 @@ class Product(BaseModel):
     name: str = Field(min_length=1, max_length=80)
     category_id: str
     image_url: str | None = None
-    current_price: float = Field(ge=0)
+    current_price: float = Field(ge=0, allow_inf_nan=False)
     unit: str
     stock: int = Field(ge=0)
     zone_id: str
@@ -18,7 +18,7 @@ class Product(BaseModel):
 class ProductCreate(BaseModel):
     name: str = Field(min_length=1, max_length=80)
     category_id: str
-    current_price: float = Field(ge=0)
+    current_price: float = Field(ge=0, allow_inf_nan=False)
     unit: str
     stock: int = Field(ge=0)
     zone_id: str
@@ -29,7 +29,7 @@ class ProductCreate(BaseModel):
 class ProductUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=80)
     category_id: str | None = None
-    current_price: float | None = Field(default=None, ge=0)
+    current_price: float | None = Field(default=None, ge=0, allow_inf_nan=False)
     unit: str | None = None
     stock: int | None = Field(default=None, ge=0)
     zone_id: str | None = None
@@ -54,6 +54,8 @@ class ShelfSection(BaseModel):
 
 
 class Shelf(BaseModel):
+    model: Literal["auto", "standard", "compact", "long", "cold", "island", "bakery"] = "auto"
+    active: bool = True
     id: str
     zone_id: str
     code: str
@@ -76,15 +78,16 @@ class PriceRecord(BaseModel):
 
 class PriceRecordCreate(BaseModel):
     product_id: str
-    price: float = Field(ge=0)
+    price: float = Field(ge=0, allow_inf_nan=False)
     source: Literal["history", "purchase", "market"]
 
 
 class PriceSuggestionRequest(BaseModel):
     product_id: str | None = None
-    history_average: float | None = Field(default=None, ge=0)
-    purchase_price: float | None = Field(default=None, ge=0)
-    market_price: float | None = Field(default=None, ge=0)
+    product_name: str | None = Field(default=None, min_length=1, max_length=80)
+    history_average: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    purchase_price: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    market_price: float | None = Field(default=None, ge=0, allow_inf_nan=False)
 
 
 class PriceSuggestion(BaseModel):
@@ -113,7 +116,7 @@ class PlacementSuggestion(BaseModel):
 
 class RecommendationRequest(BaseModel):
     category_id: str | None = None
-    max_price: float | None = Field(default=None, ge=0)
+    max_price: float | None = Field(default=None, ge=0, allow_inf_nan=False)
     limit: int = Field(default=5, ge=1, le=20)
 
 
@@ -139,7 +142,7 @@ class AgentChatResponse(BaseModel):
 
 class VisionRecommendationRequest(BaseModel):
     vision: VisionResult
-    max_price: float | None = Field(default=None, ge=0)
+    max_price: float | None = Field(default=None, ge=0, allow_inf_nan=False)
     limit: int = Field(default=5, ge=1, le=20)
 
 class RouteRequest(BaseModel):

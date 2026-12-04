@@ -55,11 +55,13 @@ export type ApiError = { code: string; message: string; details?: unknown };
 
 export type Category = { id: string; name: string };
 export type ShelfSection = { id: string; name: string; keywords: string[] };
-export type Shelf = { id: string; zone_id: string; code: string; name: string; sections: ShelfSection[]; map_x: number; map_y: number; width: number; height: number; approach_x: number; approach_y: number };
+export type ShelfModel = "auto" | "standard" | "compact" | "long" | "cold" | "island" | "bakery";
+export type Shelf = { model?: ShelfModel; active: boolean; id: string; zone_id: string; code: string; name: string; sections: ShelfSection[]; map_x: number; map_y: number; width: number; height: number; approach_x: number; approach_y: number };
 export type ProductUpdate = Partial<Omit<Product, "id">>;
 export type PriceRecord = { product_id: string; price: number; source: "history" | "purchase" | "market"; recorded_at: string };
-export type ShopperProduct = { id: string; name: string; category: string; price: number; unit: string; stock: number; zoneId: string; zoneName: string; shelfId: string; shelfCode: string; locationLabel: string; bayId: string; bayName: string; icon: string; description: string };
+export type ShopperProduct = { id: string; name: string; category: string; price: number; unit: string; stock: number; zoneId: string; zoneName: string; shelfId: string; shelfCode: string; locationLabel: string; bayId: string; bayName: string; icon: string; image?: string | null; imageAtlas?: {width:number; height:number; columns:number; rows:number; index:number} | null; description: string };
 export type ShopperFilters = { category?: string; query?: string; minPrice?: number; maxPrice?: number; count?: number; unit?: string; sort?: string };
+export type ShopperChatRequest = { message:string; filters?:ShopperFilters; history?:{role:'user'|'assistant';content:string}[] };
 export type ShopperResponse = { reply: string; products: ShopperProduct[]; total: number; filters: ShopperFilters; effective_filters?: ShopperFilters; keepResults: boolean; alternatives?: ShopperProduct[]; fallback_hint?: string | null; needs_clarification?: boolean };
 
 export type ZoneDetail = {

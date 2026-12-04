@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     app_env: str = "development"
     database_url: str = "sqlite:///./marketpilot.db"
     cors_origins: str = "http://localhost:5173,http://localhost:5174"
+    admin_token: str = ""
     mock_ai: bool = True
     llm_api_key: str = ""
     llm_base_url: str = ""

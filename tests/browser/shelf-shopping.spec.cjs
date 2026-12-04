@@ -1,0 +1,21 @@
+const {test,expect}=require('@playwright/test');
+for(const mobile of [false,true])test(`fixed shelf map and shopping actions ${mobile?'mobile':'desktop'}`,async({page})=>{
+ if(mobile)await page.setViewportSize({width:390,height:844});
+ await page.goto('/');await expect(page.locator('#product-grid .product-card').first()).toBeVisible();await expect(page.locator('#store-map [data-zone="vegetable-zone"]')).toBeVisible();
+ await page.locator('#store-map [data-zone="vegetable-zone"]').click();
+ const detail=page.locator('#zone-detail');await expect(detail).toBeVisible();
+ await detail.scrollIntoViewIfNeeded();
+ const map=detail.locator('.zone-detail-map-viewport');const pane=detail.locator('.zone-detail-products-scroll');
+ const before=await map.boundingBox();
+ await pane.evaluate(node=>{node.scrollTop=350;});
+ expect(await pane.evaluate(n=>n.scrollTop)).toBeGreaterThan(0);
+ const after=await map.boundingBox();expect(Math.abs(after.y-before.y)).toBeLessThan(1);expect(Math.abs(after.x-before.x)).toBeLessThan(1);
+ const cart=detail.locator('[data-shelf-cart]').first();await cart.click();await expect(cart).toHaveText('已加入购物车');await expect(cart).toHaveAttribute('aria-pressed','true');
+ const id=await cart.getAttribute('data-shelf-cart');expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('marketpilot-unified-v1')).list)).toContain(id);
+ const position=await pane.evaluate(n=>n.scrollTop);await cart.click();await expect(cart).toHaveText('加入购物车');expect(await pane.evaluate(n=>n.scrollTop)).toBe(position);
+ await detail.locator(`[data-shelf-go="${id}"]`).click();
+ await expect(detail.locator('.shelf-path')).toBeVisible();await expect(detail.locator('.active-product-location')).toBeVisible();
+ await expect(pane).toBeVisible();
+ if(mobile)expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await detail.screenshot({path:`artifacts/shelf-shopping-${mobile?'mobile':'desktop'}.png`});
+});

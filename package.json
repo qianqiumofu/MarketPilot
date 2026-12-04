@@ -2,13 +2,22 @@
   "name": "marketpilot",
   "version": "0.1.0",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev:supermarket": "npm run dev -w @marketpilot/supermarket-web",
     "dev:customer": "npm run dev -w @marketpilot/customer-web",
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test:e2e": "playwright test"
   },
-  "engines": {"node": "^22.12.0 || ^24.0.0 || >=26.0.0"}
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0"
+  }
 }

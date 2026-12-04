@@ -1,3 +1,4 @@
+from ..settings.capabilities import require_capability
 from fastapi import APIRouter, HTTPException
 from ...data import ZONES
 from ...schemas import RouteRequest, RouteResponse, Zone
@@ -9,7 +10,7 @@ router = APIRouter(tags=["D - navigation"])
 def get_map():
     return ZONES
 
-@router.post("/navigation/route", response_model=RouteResponse)
+@router.post("/navigation/route", response_model=RouteResponse, dependencies=[require_capability('navigation')])
 def create_route(payload: RouteRequest):
     by_id = {z.id: z for z in ZONES}
     if payload.start_zone_id not in by_id:

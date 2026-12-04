@@ -9,11 +9,12 @@
       "stock": 36,
       "zoneId": "vegetables",
       "icon": "🥬",
-      "description": "嫩叶清甜，适合清炒或煮汤",
+      "description": "可清炒或煮汤。",
       "aliases": [
         "波菜"
       ],
-      "zoneName": "蔬菜区"
+      "zoneName": "蔬菜区",
+      "image": "/images/spinach.jpg"
     },
     {
       "id": "bok-choy",
@@ -24,12 +25,13 @@
       "stock": 42,
       "zoneId": "vegetables",
       "icon": "🥬",
-      "description": "口感清脆，家常快手菜",
+      "description": "",
       "aliases": [
         "青菜",
         "上海青"
       ],
-      "zoneName": "蔬菜区"
+      "zoneName": "蔬菜区",
+      "image": "/images/bok-choy.png"
     },
     {
       "id": "lettuce",
@@ -40,11 +42,12 @@
       "stock": 25,
       "zoneId": "vegetables",
       "icon": "🥬",
-      "description": "爽脆鲜嫩，适合凉拌和涮锅",
+      "description": "可凉拌或涮锅。",
       "aliases": [
         "球生菜"
       ],
-      "zoneName": "蔬菜区"
+      "zoneName": "蔬菜区",
+      "image": "/images/lettuce.jpg"
     },
     {
       "id": "romaine",
@@ -55,9 +58,10 @@
       "stock": 28,
       "zoneId": "vegetables",
       "icon": "🌿",
-      "description": "蒜蓉清炒，清香鲜嫩",
+      "description": "可加蒜蓉清炒。",
       "aliases": [],
-      "zoneName": "蔬菜区"
+      "zoneName": "蔬菜区",
+      "image": "/images/romaine.png"
     },
     {
       "id": "choy-sum",
@@ -68,11 +72,12 @@
       "stock": 20,
       "zoneId": "vegetables",
       "icon": "🌱",
-      "description": "白灼或清炒都合适",
+      "description": "可白灼或清炒。",
       "aliases": [
         "广东菜心"
       ],
-      "zoneName": "蔬菜区"
+      "zoneName": "蔬菜区",
+      "image": "/images/choy-sum.jpg"
     },
     {
       "id": "kale",
@@ -83,11 +88,12 @@
       "stock": 18,
       "zoneId": "vegetables",
       "icon": "🌿",
-      "description": "茎叶爽脆，适合白灼",
+      "description": "可白灼。",
       "aliases": [
         "甘蓝"
       ],
-      "zoneName": "蔬菜区"
+      "zoneName": "蔬菜区",
+      "image": "/images/kale.jpg"
     },
     {
       "id": "tomato",
@@ -98,11 +104,12 @@
       "stock": 32,
       "zoneId": "vegetables",
       "icon": "🍅",
-      "description": "酸甜多汁，煮汤炒蛋好搭档",
+      "description": "可煮汤或炒蛋。",
       "aliases": [
         "西红柿"
       ],
-      "zoneName": "蔬菜区"
+      "zoneName": "蔬菜区",
+      "image": "/images/tomato.jpg"
     },
     {
       "id": "cucumber",
@@ -113,9 +120,10 @@
       "stock": 30,
       "zoneId": "vegetables",
       "icon": "🥒",
-      "description": "清爽脆嫩，适合凉拌",
+      "description": "可凉拌。",
       "aliases": [],
-      "zoneName": "蔬菜区"
+      "zoneName": "蔬菜区",
+      "image": "/images/cucumber.jpg"
     },
     {
       "id": "carp",
@@ -126,9 +134,10 @@
       "stock": 15,
       "zoneId": "seafood",
       "icon": "🐟",
-      "description": "肉质细嫩，适合炖汤",
+      "description": "可炖汤。",
       "aliases": [],
-      "zoneName": "水产区"
+      "zoneName": "水产区",
+      "image": "/images/carp.png"
     },
     {
       "id": "grass-carp",
@@ -143,7 +152,8 @@
       "aliases": [
         "鲩鱼"
       ],
-      "zoneName": "水产区"
+      "zoneName": "水产区",
+      "image": "/images/grass-carp.jpg"
     },
     {
       "id": "bass",
@@ -154,11 +164,12 @@
       "stock": 10,
       "zoneId": "seafood",
       "icon": "🐟",
-      "description": "适合清蒸，肉质细腻",
+      "description": "可清蒸。",
       "aliases": [
         "海鲈鱼"
       ],
-      "zoneName": "水产区"
+      "zoneName": "水产区",
+      "image": "/images/bass.jpg"
     },
     {
       "id": "tilapia",
@@ -169,9 +180,10 @@
       "stock": 14,
       "zoneId": "seafood",
       "icon": "🐠",
-      "description": "香煎、红烧都美味",
+      "description": "可香煎或红烧。",
       "aliases": [],
-      "zoneName": "水产区"
+      "zoneName": "水产区",
+      "image": "/images/tilapia.png"
     },
     {
       "id": "ribbonfish",
@@ -186,7 +198,8 @@
       "aliases": [
         "刀鱼"
       ],
-      "zoneName": "水产区"
+      "zoneName": "水产区",
+      "image": "/images/ribbonfish.png"
     },
     {
       "id": "salmon",
@@ -197,11 +210,12 @@
       "stock": 0,
       "zoneId": "seafood",
       "icon": "🍣",
-      "description": "冷鲜鱼肉，建议充分加热",
+      "description": "食用前请充分加热。",
       "aliases": [
         "鲑鱼"
       ],
-      "zoneName": "水产区"
+      "zoneName": "水产区",
+      "image": "/images/salmon.jpg"
     },
     {
       "id": "shrimp",
@@ -212,13 +226,14 @@
       "stock": 20,
       "zoneId": "seafood",
       "icon": "🦐",
-      "description": "鲜甜弹嫩，适合白灼",
+      "description": "可白灼。",
       "aliases": [
         "虾",
         "大虾",
         "基围虾"
       ],
-      "zoneName": "水产区"
+      "zoneName": "水产区",
+      "image": "/images/shrimp.jpg"
     },
     {
       "id": "apple",
@@ -229,11 +244,12 @@
       "stock": 48,
       "zoneId": "fruits",
       "icon": "🍎",
-      "description": "脆甜多汁，当季好味",
+      "description": "",
       "aliases": [
         "苹果"
       ],
-      "zoneName": "水果区"
+      "zoneName": "水果区",
+      "image": "/images/apple.jpg"
     },
     {
       "id": "orange",
@@ -244,12 +260,13 @@
       "stock": 35,
       "zoneId": "fruits",
       "icon": "🍊",
-      "description": "酸甜清香，果肉饱满",
+      "description": "",
       "aliases": [
         "橙子",
         "橙"
       ],
-      "zoneName": "水果区"
+      "zoneName": "水果区",
+      "image": "/images/orange.jpg"
     },
     {
       "id": "banana",
@@ -260,9 +277,10 @@
       "stock": 40,
       "zoneId": "fruits",
       "icon": "🍌",
-      "description": "软糯香甜，随手一份水果",
+      "description": "按斤称重。",
       "aliases": [],
-      "zoneName": "水果区"
+      "zoneName": "水果区",
+      "image": "/images/banana.jpg"
     },
     {
       "id": "grape",
@@ -273,11 +291,12 @@
       "stock": 22,
       "zoneId": "fruits",
       "icon": "🍇",
-      "description": "颗粒饱满，清甜多汁",
+      "description": "",
       "aliases": [
         "葡萄"
       ],
-      "zoneName": "水果区"
+      "zoneName": "水果区",
+      "image": "/images/grape.jpg"
     },
     {
       "id": "pork",
@@ -288,12 +307,13 @@
       "stock": 20,
       "zoneId": "meat",
       "icon": "🥩",
-      "description": "鲜嫩少筋，适合炒肉丝",
+      "description": "可切丝炒制。",
       "aliases": [
         "猪肉",
         "里脊肉"
       ],
-      "zoneName": "肉禽区"
+      "zoneName": "肉禽区",
+      "image": "/images/pork.jpg"
     },
     {
       "id": "chicken",
@@ -308,7 +328,8 @@
       "aliases": [
         "鸡肉"
       ],
-      "zoneName": "肉禽区"
+      "zoneName": "肉禽区",
+      "image": "/images/chicken.jpg"
     },
     {
       "id": "eggs",
@@ -319,12 +340,13 @@
       "stock": 60,
       "zoneId": "meat",
       "icon": "🥚",
-      "description": "早餐与家常菜的好搭档",
+      "description": "",
       "aliases": [
         "鸡蛋",
         "蛋"
       ],
-      "zoneName": "肉禽区"
+      "zoneName": "肉禽区",
+      "image": "/images/eggs.jpg"
     },
     {
       "id": "milk",
@@ -335,12 +357,13 @@
       "stock": 50,
       "zoneId": "dairy",
       "icon": "🥛",
-      "description": "250mL，早餐搭配",
+      "description": "规格 250 mL。",
       "aliases": [
         "牛奶",
         "奶"
       ],
-      "zoneName": "乳品区"
+      "zoneName": "乳品区",
+      "image": "/images/milk.jpg"
     },
     {
       "id": "yogurt",
@@ -351,11 +374,12 @@
       "stock": 35,
       "zoneId": "dairy",
       "icon": "🥛",
-      "description": "200g，酸甜细腻",
+      "description": "规格 200 克。",
       "aliases": [
         "酸奶"
       ],
-      "zoneName": "乳品区"
+      "zoneName": "乳品区",
+      "image": "/images/yogurt.jpg"
     },
     {
       "id": "toast",
@@ -366,12 +390,13 @@
       "stock": 16,
       "zoneId": "bakery",
       "icon": "🍞",
-      "description": "300g，麦香浓郁",
+      "description": "规格 300 克。",
       "aliases": [
         "吐司",
         "面包"
       ],
-      "zoneName": "烘焙区"
+      "zoneName": "烘焙区",
+      "image": "/images/toast.jpg"
     },
     {
       "id": "croissant",
@@ -382,12 +407,13 @@
       "stock": 12,
       "zoneId": "bakery",
       "icon": "🥐",
-      "description": "酥香松软，每日烘焙",
+      "description": "",
       "aliases": [
         "可颂",
         "牛角包"
       ],
-      "zoneName": "烘焙区"
+      "zoneName": "烘焙区",
+      "image": "/images/croissant.jpg"
     },
     {
       "id": "basic-001",
@@ -399,12 +425,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v03",
       "icon": "🥬",
-      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "description": "",
       "aliases": [
         "油菜"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 0
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-002",
@@ -416,12 +451,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v03",
       "icon": "🥬",
-      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "description": "",
       "aliases": [
         "蓬蒿菜"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 1
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-003",
@@ -433,12 +477,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v03",
       "icon": "🥬",
-      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "description": "",
       "aliases": [
         "蕹菜"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 2
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-004",
@@ -450,12 +503,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v03",
       "icon": "🥬",
-      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "description": "",
       "aliases": [
         "苋菜"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 3
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-005",
@@ -467,12 +529,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v03",
       "icon": "🥬",
-      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "description": "",
       "aliases": [
         "韭"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 4
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-006",
@@ -484,12 +555,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v03",
       "icon": "🥬",
-      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "description": "",
       "aliases": [
         "小白菜心"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 5
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-007",
@@ -501,12 +581,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v03",
       "icon": "🥬",
-      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "description": "",
       "aliases": [
         "嫩菜心"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 6
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-008",
@@ -518,12 +607,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v03",
       "icon": "🥬",
-      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "description": "",
       "aliases": [
         "大芥菜"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 7
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-009",
@@ -535,12 +633,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v03",
       "icon": "🥬",
-      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "description": "",
       "aliases": [
         "豆苗"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 8
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-010",
@@ -552,12 +659,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v03",
       "icon": "🥬",
-      "description": "叶菜陈列，适合家常清炒或煮汤",
+      "description": "",
       "aliases": [
         "豆瓣菜"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 9
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-011",
@@ -569,12 +685,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v02",
       "icon": "🥕",
-      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "description": "",
       "aliases": [
         "马铃薯"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 10
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-012",
@@ -586,12 +711,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v02",
       "icon": "🥕",
-      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "description": "",
       "aliases": [
         "红萝卜"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 11
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-013",
@@ -603,12 +737,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v02",
       "icon": "🥕",
-      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "description": "",
       "aliases": [
         "萝卜"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 12
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-014",
@@ -620,12 +763,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v02",
       "icon": "🥕",
-      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "description": "",
       "aliases": [
         "茄子"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 13
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-015",
@@ -637,12 +789,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v02",
       "icon": "🥕",
-      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "description": "",
       "aliases": [
         "绿花菜"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 14
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-016",
@@ -654,12 +815,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v02",
       "icon": "🥕",
-      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "description": "",
       "aliases": [
         "菜花"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 15
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-017",
@@ -671,12 +841,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v02",
       "icon": "🥕",
-      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "description": "",
       "aliases": [
         "白冬瓜"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 16
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-018",
@@ -688,12 +867,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v02",
       "icon": "🥕",
-      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "description": "",
       "aliases": [
         "老南瓜"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 17
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-019",
@@ -705,12 +893,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v02",
       "icon": "🥕",
-      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "description": "",
       "aliases": [
         "藕"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 18
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-020",
@@ -722,12 +919,21 @@
       "zoneId": "vegetables",
       "shelfId": "shelf-v02",
       "icon": "🥕",
-      "description": "根茎瓜果陈列，可按需搭配家常菜",
+      "description": "",
       "aliases": [
         "鲜香菇"
       ],
       "zoneName": "蔬菜区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/vegetables-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 19
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-021",
@@ -739,12 +945,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "火龙果"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 0
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-022",
@@ -756,12 +971,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "奇异果"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 1
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-023",
@@ -773,12 +997,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "梨"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 2
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-024",
@@ -790,12 +1023,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "甜瓜"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 3
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-025",
@@ -807,12 +1049,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "黑美人西瓜"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 4
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-026",
@@ -824,12 +1075,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "鲜草莓"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 5
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-027",
@@ -841,12 +1101,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "鲜蓝莓"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 6
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-028",
@@ -858,12 +1127,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "柠檬"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 7
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-029",
@@ -875,12 +1153,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "柑橘"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 8
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-030",
@@ -892,12 +1179,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "芒果"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 9
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-031",
@@ -909,12 +1205,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "鲜山竹"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 10
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-032",
@@ -926,12 +1231,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "妃子笑"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 11
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-033",
@@ -943,12 +1257,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "龙眼"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 12
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-034",
@@ -960,12 +1283,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "金冠苹果"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 13
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-035",
@@ -977,12 +1309,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "鸭梨"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 14
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-036",
@@ -994,12 +1335,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "小番茄"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 15
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-037",
@@ -1011,12 +1361,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "水蜜桃"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 16
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-038",
@@ -1028,12 +1387,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "鲜李子"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 17
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-039",
@@ -1045,12 +1413,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "无籽青提"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 18
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-040",
@@ -1062,12 +1439,21 @@
       "zoneId": "fruits",
       "shelfId": "shelf-f01",
       "icon": "🍎",
-      "description": "当季鲜果陈列，价格按标示单位计算",
+      "description": "",
       "aliases": [
         "鲜西梅"
       ],
       "zoneName": "水果区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/fruits-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 19
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-041",
@@ -1079,12 +1465,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🐟",
-      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "description": "食用前请充分加热。",
       "aliases": [
         "黄鱼"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 0
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-042",
@@ -1096,12 +1491,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🐟",
-      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "description": "食用前请充分加热。",
       "aliases": [
         "乌鱼"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 1
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-043",
@@ -1113,12 +1517,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🐟",
-      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "description": "食用前请充分加热。",
       "aliases": [
         "鳊鱼"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 2
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-044",
@@ -1130,12 +1543,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🐟",
-      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "description": "食用前请充分加热。",
       "aliases": [
         "白鲢"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 3
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-045",
@@ -1147,12 +1569,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🐟",
-      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "description": "食用前请充分加热。",
       "aliases": [
         "花鲢鱼头"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 4
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-046",
@@ -1164,12 +1595,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🐟",
-      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "description": "食用前请充分加热。",
       "aliases": [
         "白鲳"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 5
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-047",
@@ -1181,12 +1621,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🐟",
-      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "description": "食用前请充分加热。",
       "aliases": [
         "刀鱼"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 6
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-048",
@@ -1198,12 +1647,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🐟",
-      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "description": "食用前请充分加热。",
       "aliases": [
         "龙利鱼"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 7
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-049",
@@ -1215,12 +1673,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🐟",
-      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "description": "食用前请充分加热。",
       "aliases": [
         "巴沙鱼"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 8
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-050",
@@ -1232,12 +1699,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🐟",
-      "description": "冷鲜鱼类陈列，购买时请核对品名和计价单位",
+      "description": "食用前请充分加热。",
       "aliases": [
         "鳕鱼"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 9
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-051",
@@ -1249,12 +1725,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🦐",
-      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "description": "",
       "aliases": [
         "活虾"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 10
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-052",
@@ -1266,12 +1751,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🦐",
-      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "description": "",
       "aliases": [
         "虾仁"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 11
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-053",
@@ -1283,12 +1777,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🦐",
-      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "description": "",
       "aliases": [
         "蛤蜊"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 12
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-054",
@@ -1300,12 +1803,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🦐",
-      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "description": "",
       "aliases": [
         "蛏"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 13
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-055",
@@ -1317,12 +1829,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🦐",
-      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "description": "",
       "aliases": [
         "贻贝"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 14
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-056",
@@ -1334,12 +1855,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🦐",
-      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "description": "",
       "aliases": [
         "扇贝"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 15
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-057",
@@ -1351,12 +1881,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🦐",
-      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "description": "",
       "aliases": [
         "鲜鱿鱼"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 16
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-058",
@@ -1368,12 +1907,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🦐",
-      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "description": "",
       "aliases": [
         "小墨鱼"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 17
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-059",
@@ -1385,12 +1933,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🦐",
-      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "description": "",
       "aliases": [
         "海蟹"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 18
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-060",
@@ -1402,12 +1959,21 @@
       "zoneId": "seafood",
       "shelfId": "shelf-a01",
       "icon": "🦐",
-      "description": "海鲜冷鲜陈列，按包装或称重单位选购",
+      "description": "",
       "aliases": [
         "淡水小龙虾"
       ],
       "zoneName": "水产区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/seafood-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 19
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-061",
@@ -1419,12 +1985,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "五花肉"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 0
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-062",
@@ -1436,12 +2011,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "前腿肉"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 1
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-063",
@@ -1453,12 +2037,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "后腿肉"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 2
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-064",
@@ -1470,12 +2063,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "排骨"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 3
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-065",
@@ -1487,12 +2089,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "大骨"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 4
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-066",
@@ -1504,12 +2115,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "肉馅"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 5
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-067",
@@ -1521,12 +2141,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "炖牛肉"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 6
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-068",
@@ -1538,12 +2167,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "牛柳"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 7
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-069",
@@ -1555,12 +2193,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "肥牛片"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 8
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-070",
@@ -1572,12 +2219,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "涮羊肉"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 9
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-071",
@@ -1589,12 +2245,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "鸡腿"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 10
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-072",
@@ -1606,12 +2271,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "鸡中翅"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 11
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-073",
@@ -1623,12 +2297,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "翅根"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 12
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-074",
@@ -1640,12 +2323,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "小鸡腿"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 13
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-075",
@@ -1657,12 +2349,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "三黄鸡"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 14
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-076",
@@ -1674,12 +2375,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "鸭脯"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 15
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-077",
@@ -1691,12 +2401,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "鲜鸭腿"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 16
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-078",
@@ -1708,12 +2427,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "鸟蛋"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 17
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-079",
@@ -1725,12 +2453,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "咸蛋"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 18
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-080",
@@ -1742,12 +2479,21 @@
       "zoneId": "meat",
       "shelfId": "shelf-meat01",
       "icon": "🥩",
-      "description": "肉禽与禽蛋陈列，按标示单位选购",
+      "description": "",
       "aliases": [
         "培根"
       ],
       "zoneName": "肉禽区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/meat-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 19
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-081",
@@ -1759,12 +2505,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "低脂奶"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 0
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-082",
@@ -1776,12 +2531,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "脱脂奶"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 1
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-083",
@@ -1793,12 +2557,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "高钙奶"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 2
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-084",
@@ -1810,12 +2583,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "有机奶"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 3
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-085",
@@ -1827,12 +2609,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "儿童奶"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 4
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-086",
@@ -1844,12 +2635,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "巴氏奶"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 5
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-087",
@@ -1861,12 +2661,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "奶粉"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 6
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-088",
@@ -1878,12 +2687,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "脱脂乳粉"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 7
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-089",
@@ -1895,12 +2713,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "草莓味酸奶"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 8
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-090",
@@ -1912,12 +2739,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "蓝莓味酸奶"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 9
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-091",
@@ -1929,12 +2765,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "黄桃味酸奶"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 10
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-092",
@@ -1946,12 +2791,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "浓酸奶"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 11
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-093",
@@ -1963,12 +2817,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "原味无糖酸奶"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 12
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-094",
@@ -1980,12 +2843,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "风味酸乳"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 13
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-095",
@@ -1997,12 +2869,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "芝士片"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 14
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-096",
@@ -2014,12 +2895,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "马苏里拉"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 15
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-097",
@@ -2031,12 +2921,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "奶油芝士"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 16
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-098",
@@ -2048,12 +2947,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "黄油"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 17
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-099",
@@ -2065,12 +2973,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "稀奶油"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 18
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-100",
@@ -2082,12 +2999,21 @@
       "zoneId": "dairy",
       "shelfId": "shelf-dairy01",
       "icon": "🥛",
-      "description": "乳品冷藏陈列，包装规格以商品标签为准",
+      "description": "包装规格见商品标签。",
       "aliases": [
         "芝士棒"
       ],
       "zoneName": "乳品区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/dairy-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 19
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-101",
@@ -2099,12 +3025,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "法棍"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 0
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-102",
@@ -2116,12 +3051,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "麦芬"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 1
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-103",
@@ -2133,12 +3077,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "贝果"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 2
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-104",
@@ -2150,12 +3103,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "芝麻面包圈"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 3
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-105",
@@ -2167,12 +3129,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "白吐司"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 4
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-106",
@@ -2184,12 +3155,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "豆沙吐司"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 5
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-107",
@@ -2201,12 +3181,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "葡萄吐司"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 6
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-108",
@@ -2218,12 +3207,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "蒜蓉面包"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 7
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-109",
@@ -2235,12 +3233,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "奶酪面包"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 8
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-110",
@@ -2252,12 +3259,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "椰丝面包"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 9
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-111",
@@ -2269,12 +3285,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "肉松包"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 10
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-112",
@@ -2286,12 +3311,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "豆沙包"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 11
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-113",
@@ -2303,12 +3337,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "巧克力牛角包"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 12
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-114",
@@ -2320,12 +3363,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "蛋挞"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 13
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-115",
@@ -2337,12 +3389,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "葡挞"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 14
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-116",
@@ -2354,12 +3415,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "小蛋糕"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 15
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-117",
@@ -2371,12 +3441,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "戚风蛋糕"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 16
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-118",
@@ -2388,12 +3467,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "曲奇饼干"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 17
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-119",
@@ -2405,12 +3493,21 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "咸饼干"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 18
+      },
+      "imageSource": "ai-generated-product-illustration"
     },
     {
       "id": "basic-120",
@@ -2422,12 +3519,453 @@
       "zoneId": "bakery",
       "shelfId": "shelf-bakery01",
       "icon": "🥐",
-      "description": "烘焙日常陈列，按个或包装选购",
+      "description": "",
       "aliases": [
         "餐包"
       ],
       "zoneName": "烘焙区",
-      "seedVersion": 2
+      "seedVersion": 2,
+      "image": "/images/generated/bakery-atlas-v1.png",
+      "imageAtlas": {
+        "width": 1402,
+        "height": 1122,
+        "columns": 5,
+        "rows": 4,
+        "index": 19
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-01",
+      "name": "西葫芦",
+      "category": "蔬菜",
+      "price": 4.2,
+      "unit": "斤",
+      "stock": 24,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v02",
+      "icon": "🥕",
+      "description": "",
+      "aliases": [],
+      "zoneName": "蔬菜区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 0
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-02",
+      "name": "甜玉米",
+      "category": "蔬菜",
+      "price": 5.5,
+      "unit": "斤",
+      "stock": 28,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v02",
+      "icon": "🥕",
+      "description": "",
+      "aliases": [],
+      "zoneName": "蔬菜区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 1
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-03",
+      "name": "紫甘蓝",
+      "category": "蔬菜",
+      "price": 5.8,
+      "unit": "斤",
+      "stock": 32,
+      "zoneId": "vegetables",
+      "shelfId": "shelf-v02",
+      "icon": "🥕",
+      "description": "",
+      "aliases": [],
+      "zoneName": "蔬菜区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 2
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-04",
+      "name": "竹节虾",
+      "category": "海鲜",
+      "price": 58.0,
+      "unit": "斤",
+      "stock": 36,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🦐",
+      "description": "",
+      "aliases": [],
+      "zoneName": "水产区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 3
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-05",
+      "name": "海螺",
+      "category": "海鲜",
+      "price": 36.0,
+      "unit": "斤",
+      "stock": 40,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🦐",
+      "description": "",
+      "aliases": [],
+      "zoneName": "水产区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 4
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-06",
+      "name": "扇贝",
+      "category": "海鲜",
+      "price": 26.0,
+      "unit": "斤",
+      "stock": 24,
+      "zoneId": "seafood",
+      "shelfId": "shelf-a01",
+      "icon": "🦐",
+      "description": "",
+      "aliases": [],
+      "zoneName": "水产区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 5
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-07",
+      "name": "黄金百香果",
+      "category": "水果",
+      "price": 19.8,
+      "unit": "斤",
+      "stock": 28,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍊",
+      "description": "",
+      "aliases": [],
+      "zoneName": "水果区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 6
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-08",
+      "name": "红心蜜柚",
+      "category": "水果",
+      "price": 7.8,
+      "unit": "斤",
+      "stock": 32,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍊",
+      "description": "",
+      "aliases": [],
+      "zoneName": "水果区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 7
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-09",
+      "name": "黑布林",
+      "category": "水果",
+      "price": 11.8,
+      "unit": "斤",
+      "stock": 36,
+      "zoneId": "fruits",
+      "shelfId": "shelf-f01",
+      "icon": "🍊",
+      "description": "",
+      "aliases": [],
+      "zoneName": "水果区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 8
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-10",
+      "name": "猪小排",
+      "category": "肉禽",
+      "price": 29.8,
+      "unit": "斤",
+      "stock": 40,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "",
+      "aliases": [],
+      "zoneName": "肉禽区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 9
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-11",
+      "name": "鸡中翅",
+      "category": "肉禽",
+      "price": 24.8,
+      "unit": "斤",
+      "stock": 24,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "",
+      "aliases": [],
+      "zoneName": "肉禽区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 10
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-12",
+      "name": "牛腱子",
+      "category": "肉禽",
+      "price": 42.0,
+      "unit": "斤",
+      "stock": 28,
+      "zoneId": "meat",
+      "shelfId": "shelf-meat01",
+      "icon": "🥩",
+      "description": "",
+      "aliases": [],
+      "zoneName": "肉禽区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 11
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-13",
+      "name": "无乳糖牛奶",
+      "category": "乳品",
+      "price": 8.8,
+      "unit": "盒",
+      "stock": 32,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "",
+      "aliases": [],
+      "zoneName": "乳品区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 12
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-14",
+      "name": "燕麦酸奶",
+      "category": "乳品",
+      "price": 7.5,
+      "unit": "盒",
+      "stock": 36,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "",
+      "aliases": [],
+      "zoneName": "乳品区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 13
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-15",
+      "name": "原味奶酪棒",
+      "category": "乳品",
+      "price": 12.8,
+      "unit": "盒",
+      "stock": 40,
+      "zoneId": "dairy",
+      "shelfId": "shelf-dairy01",
+      "icon": "🥛",
+      "description": "",
+      "aliases": [],
+      "zoneName": "乳品区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 14
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-16",
+      "name": "肉桂卷",
+      "category": "烘焙",
+      "price": 9.8,
+      "unit": "个",
+      "stock": 24,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "",
+      "aliases": [],
+      "zoneName": "烘焙区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 15
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-17",
+      "name": "香葱餐包",
+      "category": "烘焙",
+      "price": 4.5,
+      "unit": "个",
+      "stock": 28,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "",
+      "aliases": [],
+      "zoneName": "烘焙区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 16
+      },
+      "imageSource": "ai-generated-product-illustration"
+    },
+    {
+      "id": "assortment-18",
+      "name": "巧克力司康",
+      "category": "烘焙",
+      "price": 8.8,
+      "unit": "个",
+      "stock": 32,
+      "zoneId": "bakery",
+      "shelfId": "shelf-bakery01",
+      "icon": "🥐",
+      "description": "",
+      "aliases": [],
+      "zoneName": "烘焙区",
+      "seedVersion": 3,
+      "image": "/images/generated/assortment-v3-atlas.png",
+      "imageAtlas": {
+        "width": 1774,
+        "height": 887,
+        "columns": 6,
+        "rows": 3,
+        "index": 17
+      },
+      "imageSource": "ai-generated-product-illustration"
     }
   ],
   "zones": [

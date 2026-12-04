@@ -1,11 +1,12 @@
 from typing import Annotated
 from urllib.parse import urlsplit
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, Depends
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator
+from ...auth import require_admin
 from .service import mutate, public_state
 
 
@@ -21,7 +22,7 @@ class PrivateValidationRoute(APIRoute):
         return protected
 
 
-router = APIRouter(prefix='/settings', tags=['system settings'], route_class=PrivateValidationRoute)
+router = APIRouter(prefix='/settings', tags=['system settings'], route_class=PrivateValidationRoute, dependencies=[Depends(require_admin)])
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 Url = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
 Key = Annotated[str, StringConstraints(strip_whitespace=True, max_length=4096)]

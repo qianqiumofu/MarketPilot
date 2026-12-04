@@ -15,7 +15,7 @@ MAP_ZONES = [{**z, 'id': node_id(z['id']), 'node': node_id(z['node'])} for z in 
 
 
 def config():
-    return dict(aiConfigured=False, visionMode='mock', demo=True, zones=MAP_ZONES, shelves=[s.model_dump() for s in SHELVES], nodes=NODES, edges=EDGES,
+    return dict(aiConfigured=False, visionMode='mock', demo=True, zones=MAP_ZONES, shelves=[s.model_dump() for s in SHELVES if s.active], nodes=NODES, edges=EDGES,
                 locations=[dict(id=key, name=value['name']) for key, value in NODES.items() if value.get('name')])
 
 

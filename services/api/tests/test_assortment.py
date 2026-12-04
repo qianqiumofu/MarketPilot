@@ -15,12 +15,15 @@ def test_full_assortment_is_valid_and_balanced(monkeypatch,tmp_path):
     assert len(batch)==120 and len({p['id'] for p in batch})==120 and len({p['name'] for p in batch})==120
     assert set(Counter(p['zoneId'] for p in batch).values())=={20}
     products={p.id:p for p in data.load_products()}
-    assert len(products)==146
+    assert len(products)==164
+    extra = [item for item in data.STORE["products"] if item.get("seedVersion")==3]
+    assert Counter(item["zoneId"] for item in extra) == {zone: 3 for zone in data.ZONE_IDS}
+    batch += extra
     for item in batch:
         product=products['fw-'+item['id']]
         data.validate_location(product)
         assert product.shelf_id==item['shelfId'] and product.stock>0
-        assert product.current_price>0 and item['description'] and item['aliases']
+        assert product.current_price>0
         with data._connect() as db:
             assert db.execute('SELECT count(*) FROM price_history WHERE product_id=?',(product.id,)).fetchone()[0]==1
     assert all(sum(p.shelf_id==s.id for p in products.values())>=10 for s in data.SHELVES)

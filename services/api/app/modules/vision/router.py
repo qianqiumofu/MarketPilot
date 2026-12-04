@@ -1,3 +1,4 @@
+from ..settings.capabilities import require_capability
 from fastapi import APIRouter, File, HTTPException, UploadFile
 from ...providers.ai.vision_provider import VisionProvider, get_vision_provider
 from ...schemas import VisionResult
@@ -6,7 +7,7 @@ router = APIRouter(tags=["B - vision"])
 ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
-@router.post("/vision/recognize", response_model=VisionResult)
+@router.post("/vision/recognize", response_model=VisionResult, dependencies=[require_capability('vision')])
 async def recognize_product(image: UploadFile = File(...)):
     """Shared by both clients. B owns raw image handling and neutral recognition output."""
     if image.content_type not in ALLOWED_IMAGE_TYPES:

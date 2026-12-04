@@ -146,3 +146,45 @@ Shelf增加name和sections（id/name/keywords）数组，元数据由fixture提�
 ShopperProduct增加shelfCode/locationLabel/bayId/bayName。`GET /api/shopper/zone-detail`增加可选`product=商品ID`：校验商品属于当前区，自动把其货架加入目标；activeProductId回传选中商品。shelves.products增加location（shelfCode/locationLabel/bayId/bayName/x/y/approach{x,y}/side）。对应routes的终点为该商品陈列段取货侧，增加productId和locationLabel；其他货架或无product时保持原先整架接近点语义。不存在或跨区商品返回422。
 
 这些字段表示演示陈列段，不代表实店精确格位或层高；商品业务表和已有位置ID没有更改。顾客前端可按商品名过滤区内列表并定位到段；两级地图支持缩放，默认100%显示完整区内图。
+
+## 第八周契约补充
+管理员操作方式见 [功能介绍与演示指南](DEMO_GUIDE.md)。
+
+## 双版本整合补充（2026-11-19）
+
+- `POST /api/catalog-images`：管理员令牌保护；multipart字段`image`，支持JPEG/PNG/WebP，最多8MB、2000万像素。真实解码后移除元数据、缩至最长1600像素并保存JPEG，201返回`{image_url}`。415表示格式不支持，413表示过大，422表示图片不可解码。
+- `GET /api/catalog-images/{32位小写十六进制ID}.jpg`：读取已保存图片；不存在或文件名非法返回404。图片目录与当前SQLite数据库同级。
+- 商品创建和修改继续使用已有`image_url`字段；上传接口不创建商品记录，表单确认保存后建立关联。
+- `ShopperProduct`新增可选`image`：优先商品`image_url`，否则按fixture名称或别名取现有演示照片，没有照片时为null。
+- `/api/pricing/suggest`新增可选`product_name`：未传`product_id`时按完整名称匹配既有商品，再读取历史价；若多个同名返回422并要求选择商品。编号优先。没有匹配及任何价格来源时仍返回422，不生成虚构行情。
+- 浏览器语音在前端转成待确认文字，不额外调用旧Python Mock语音接口，也不自动保存商品或发送聊天。
+
+## 商品写实配图（2026-11-19）
+
+`ShopperProduct`新增可选`imageAtlas`：`{width,height,columns,rows,index}`，index从0开始按行排序。`image`为图集地址时由该字段限定显示格位；若用户已上传商品图片，`image`返回上传地址且`imageAtlas`为null。名称精确匹配优先于别名。工作台通过公开商品展示接口读取同一配图，无需额外图片库或外网图片服务。
+
+## 自然对话（2026-11-19）
+
+`POST /api/shopper/chat`增加可选`history`数组，最多20条，每条为`{role:user|assistant, content:非空字符串}`，单条最多4000字符。后端从最近消息向前保留最多24000字符，不接受system/tool角色；当前message单独传递，前端不在history重复附加本轮消息。模型`intent=chat`时返回`keepResults=true`，不改变原筛选和商品卡。模型成功返回`mode=llm, model, degraded=false`，失败保留规则结果并附`error_code`及安全的错误说明。旧请求无需history仍可使用。
+
+
+### 工作台能力与货架
+
+管理员 GET/PATCH `/api/settings/capabilities` 管理 chat、vision、pricing、placement、recommendations、navigation 六个布尔开关。默认开启，SQLite 持久化，下次请求生效。关闭返回 403，detail.code 为 capability_disabled。新旧 API 统一检查，对话需要 chat 和 recommendations；图片推荐需要 vision 和 recommendations。商品查询不受开关影响。
+
+GET `/api/shopper/config` 提供公开开关与启用货架。GET `/api/shelves?include_inactive=true` 含停用项。
+
+管理员 POST `/api/shelves` 新增，PUT `/api/shelves/{id}` 完整编辑 zone_id、code、name、map_x、map_y、width、height、approach_x、approach_y、active。保留已有分段，验证区域边界、通道和可达性；跨区移动事务同步商品分区。重启保留布局。
+
+管理员 POST `/api/shelves/{id}/transfer` 请求 target_shelf_id，一次事务迁移全部商品。单商品使用原商品编辑接口。非空货架停用返回409；需迁走包括缺货商品在内的全部商品。停用货架不可用于入库、推荐上架或导航。
+
+顾客点击商品导航时重新查询最新商品位置与布局，区域路线终点为最新取货点。
+
+验证：services/api/tests/test_store_controls.py 和 tests/browser/store-controls.spec.cjs。
+
+
+### 货架模型与统一编号（2026-12-01）
+
+货架读写增加 `model`：auto（沿用分区样式）、standard、compact、long、cold、island、bakery。工作台提供六种模板，选择后设置尺寸并预览；保存后管理画布与顾客地图一致。旧客户端编辑时省略 model 会保留已有模型。导航按货架外接矩形保留安全距离。
+
+自动编号遵循既有前缀 F / V / A / MEAT / DAIRY / BAKERY，并按已有最大序号加一；手动自定义编号保留。后端启动会将旧版自动编号 FRUIT-数字、VEGETABLE-数字、AQUATIC-数字统一到 F / V / A；编号冲突时顺延。迁移保留货架 ID、位置、模型及商品归属，重复启动不重复改名。

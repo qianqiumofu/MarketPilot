@@ -8,6 +8,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+.local/
+catalog-images/
 *.db
 
 # Node

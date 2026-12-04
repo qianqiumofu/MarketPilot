@@ -62,7 +62,7 @@ def details(zone_id, shelf_ids=(), product_id=None):
     zone = next((z for z in MAP_ZONES if z['id'] == zone_id), None)
     if zone is None:
         raise ValueError('请选择有效商品区')
-    shelves = [s for s in SHELVES if s.zone_id == zone_id]
+    shelves = [s for s in SHELVES if s.active and s.zone_id == zone_id]
     targets = list(dict.fromkeys(shelf_ids))
     active_product = next((p for p in PRODUCTS if p.id == product_id and p.zone_id == zone_id),None) if product_id else None
     if product_id and active_product is None:
@@ -72,10 +72,12 @@ def details(zone_id, shelf_ids=(), product_id=None):
     if any(sid not in {s.id for s in shelves} for sid in targets):
         raise ValueError('目标货架不存在或不属于该商品区')
     layout = zone['detail']
+    from ..agent.service import product_view
     rows, routes = [], []
     for shelf in shelves:
         products = [dict(id=p.id,name=p.name,category=CATEGORIES[p.category_id],price=p.current_price,
-                         unit=p.unit.removeprefix('元/'),stock=p.stock,location=product_location(p)) for p in list(PRODUCTS) if p.shelf_id == shelf.id]
+                         unit=p.unit.removeprefix('元/'),stock=p.stock,location=product_location(p),
+                         **{key: value for key, value in product_view(p).items() if key in {'image', 'imageAtlas'}}) for p in list(PRODUCTS) if p.shelf_id == shelf.id]
         rows.append({**shelf.model_dump(), 'products':products, 'target':shelf.id in targets})
         if shelf.id in targets:
             position = product_location(active_product) if active_product and active_product.shelf_id == shelf.id else None

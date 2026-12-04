@@ -1,3 +1,4 @@
+from ..settings.capabilities import require_capability
 from fastapi import APIRouter
 from ...data import PRODUCTS
 from ...schemas import RecommendationItem, RecommendationRequest, VisionRecommendationRequest
@@ -13,11 +14,11 @@ def recommend(payload: RecommendationRequest) -> list[RecommendationItem]:
     products = sorted(products, key=lambda p: (p.current_price, -p.stock))[: payload.limit]
     return [RecommendationItem(product=p, reason=f"价格 {p.current_price}{p.unit}，当前库存 {p.stock}") for p in products]
 
-@router.post("/recommendations", response_model=list[RecommendationItem])
+@router.post("/recommendations", response_model=list[RecommendationItem], dependencies=[require_capability('recommendations')])
 def create_recommendations(payload: RecommendationRequest):
     return recommend(payload)
 
-@router.post("/recommendations/by-vision", response_model=list[RecommendationItem])
+@router.post("/recommendations/by-vision", response_model=list[RecommendationItem], dependencies=[require_capability('recommendations'), require_capability('vision')])
 def recommend_from_vision(payload: VisionRecommendationRequest):
     """C consumes B's structured result. This endpoint never receives or reprocesses images."""
     if payload.vision.category_id == "unknown":

@@ -21,7 +21,7 @@ describe('zone map presentation',()=>{
     expect(html).toContain('points="240,280 240,225"');
     expect(html).toContain('苹果&lt;script&gt; · 目标');
     expect(html).not.toContain('<script>');
-    expect(html).toContain('库存12');
+    expect(html).toContain('库存 12');
     expect(html).toContain('data-map-back');
   });
   it('browsing without a target keeps shelves discoverable and asks for a selection',()=>{
@@ -42,4 +42,10 @@ it('exposes section-specific location, search and zoom without losing the target
   expect(html).toContain('aria-label="在当前区域查找商品"');
   expect(html).toContain('aria-label="放大货架图"');
   expect(html).toContain('cx="290" cy="140"');
+});
+
+it('clips atlas photos to the product tile so wider cards cannot expose neighboring products',()=>{
+ const product={...detail.shelves[0].products[0],image:'/images/generated/fruits-atlas-v1.png',imageAtlas:{width:2048,height:2048,columns:4,rows:4,index:5}};
+ const html=zoneDetailMarkup({...detail,shelves:[{...detail.shelves[0],products:[product]}]},null);
+ expect(html).toContain('clipPathUnits="userSpaceOnUse"');expect(html).toContain('x="512" y="512" width="512" height="512"');expect(html).toContain('clip-path="url(#shelf-photo-');expect(html).toContain('class="shelf-purchase-actions"');
 });

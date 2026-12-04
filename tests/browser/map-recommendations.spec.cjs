@@ -1,0 +1,33 @@
+const {test,expect}=require('@playwright/test');
+test('map bubbles refresh, open details with keyboard, and navigate on mobile',async({page})=>{
+ await page.goto('/');
+ const bubbles=page.locator('#store-map [data-map-product]');await expect(bubbles).toHaveCount(6);
+ const before=await bubbles.evaluateAll(nodes=>nodes.map(n=>n.dataset.mapProduct));
+ await page.getByRole('button',{name:'换一批 ↻',exact:true}).click();
+ await expect(page.locator('#map-recommendation-status')).toContainText('已更新推荐');
+ const after=await bubbles.evaluateAll(nodes=>nodes.map(n=>n.dataset.mapProduct));
+ expect(after.every(id=>!before.includes(id))).toBe(true);
+ await page.getByRole('button',{name:'隐藏气泡',exact:true}).click();await expect(bubbles).toHaveCount(0);
+ await page.getByRole('button',{name:'显示气泡',exact:true}).click();await expect(bubbles).toHaveCount(6);
+ const id=after[0];const product=(await (await page.request.get('/api/shopper/products?include_unavailable=true')).json()).products.find(p=>p.id===id);
+ await bubbles.first().focus();await page.keyboard.press('Enter');
+ await expect(page.locator('#product-dialog')).toBeVisible();await expect(page.locator('#detail-name')).toHaveText(product.name);
+ await page.locator('#detail-go').click();await expect(page.locator('#route-panel')).toContainText(product.zoneName);
+ await expect(bubbles).toHaveCount(6);
+ await page.locator('#map-section').screenshot({path:'artifacts/map-recommendations-desktop.png'});
+ await page.setViewportSize({width:390,height:844});
+ await bubbles.first().click();await expect(page.locator('#product-dialog')).toBeVisible();
+ await page.locator('#product-dialog [data-close]').click();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.locator('#map-section').screenshot({path:'artifacts/map-recommendations-mobile.png'});
+});
+test('disabled recommendations and refresh failure are visible and recoverable',async({page})=>{
+ await page.route('**/api/shopper/config',async route=>{const response=await route.fetch();const config=await response.json();config.capabilities={...config.capabilities,recommendations:false};await route.fulfill({json:config});});
+ await page.goto('/');await expect(page.locator('#map-recommendation-status')).toContainText('管理员关闭');
+ await expect(page.locator('[data-map-product]')).toHaveCount(0);
+ await page.unroute('**/api/shopper/config');
+ await page.getByRole('button',{name:'换一批 ↻',exact:true}).click();await expect(page.locator('[data-map-product]')).toHaveCount(6);
+ await page.route('**/api/shopper/config',route=>route.fulfill({status:503,json:{detail:'暂时不可用'}}));
+ await page.getByRole('button',{name:'换一批 ↻',exact:true}).click();await expect(page.locator('#map-recommendation-status')).toContainText('刷新失败');
+ await expect(page.getByRole('button',{name:'换一批 ↻',exact:true})).toBeEnabled();
+});
